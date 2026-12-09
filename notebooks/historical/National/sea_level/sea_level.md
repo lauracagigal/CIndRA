@@ -1,10 +1,7 @@
 # Sea level
 
-Sea level is the height of the ocean surface. Rising sea level is a crucial issue for Pacific islands: it increases coastal flooding when combined with tides and waves, drives shoreline erosion that damages built and natural infrastructure, and causes saltwater intrusion into aquifers and agricultural land.
-
-Changes in **absolute** sea level, relative to the Earth's centre, are measured by satellite altimeters (EU Copernicus, NASA/CNES). Changes in **relative** sea level, with respect to the land at a particular location, are measured by tide gauges such as those operated by the University of Hawaii Sea Level Center (UHSLC). Differences between the two arise from vertical land motion, local oceanography and the different spatial scales of the measurements.
-
-Sea level is also highly variable in time. In the western tropical Pacific, the highest levels tend to occur with perigean spring ("king") tides, and ENSO causes large fluctuations: sea level is typically lower during El Niño and higher during La Niña.
+```{include} ../../../_background/sea_level.md
+```
 
 ## Prepare the analysis
 

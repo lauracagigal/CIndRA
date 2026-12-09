@@ -411,3 +411,180 @@ window.CINDRA_RECORDS = {
       + 'before use. 2026 is a partial year (117 days).',
   };
 })();
+
+// Indicator summary (the "Indicator summary" table of the matrix): one entry per indicator code.
+//   desc     one-sentence description of what the indicator measures
+//   source   historical data source(s)
+//   period   nominal historical period; the page replaces it with the years found in the indicator's tables for
+//            the selected site when those tables carry a year column or a "YYYY–YYYY" range
+//   prj        projection data source and scenarios  } shown only when the indicator
+//   prjPeriod  projection period / horizon            } has projection products
+(() => {
+  const S = window.CINDRA_RECORDS.summaries = {};
+  const csiro = { prj: 'CMIP6 multi-model ensemble (CSIRO, 1° grid), SSP1-2.6 to SSP5-8.5', prjPeriod: '2015–2100; global warming levels +1.5 to +3.0 °C' };
+  const ghcnT = 'NOAA GHCN-Daily station (TMAX, TMIN)';
+  const ghcnP = 'NOAA GHCN-Daily station (PRCP)';
+  const stationPeriod = 'Station record (varies by site, from the 1950s)';
+  const ibtracs = 'IBTrACS v04r01 best tracks (NOAA NCEI); ENSO phase from ONI';
+  const bgc = 'Copernicus Marine global biogeochemical reanalysis (GLOBAL_MULTIYEAR_BGC_001_029, 0.25°)';
+  const occi = 'ESA Ocean Colour CCI v6.0 monthly chlorophyll-a (satellite)';
+  const jiangSrc = 'CMIP6 Earth system models, decadal carbonate-system projections of Jiang et al. (2023), SSP1-2.6 to SSP5-8.5';
+  const jiang = { prj: jiangSrc, prjPeriod: '2020–2100 (decadal)' };
+  const ar6Src = 'IPCC AR6 sea-level projections (Garner et al., 2021), SSP1-2.6 to SSP5-8.5';
+  const ar6 = { prj: ar6Src, prjPeriod: '2020–2150, relative to 1995–2014; warming levels' };
+  const mhwPrj = { prj: 'CMIP6 marine heatwave statistics (Holbrook et al.), SSP1-2.6 and SSP5-8.5', prjPeriod: 'To 2100; global warming levels' };
+  const era5 = 'ERA5 reanalysis (ECMWF, monthly) and NOAA GHCN-Daily stations inside the Pacific EEZs';
+  const ghcnReg = 'NOAA GHCN-Daily stations inside the Pacific EEZs';
+
+  S['N0.1'] = S['R0.1'] = {
+    desc: 'Monthly and annual atmospheric CO₂ concentration at Mauna Loa, with the seasonal cycle removed and annual growth rates by decade.',
+    source: 'NOAA Global Monitoring Laboratory / Scripps, Mauna Loa Observatory', period: '1958–present (monthly)',
+    prj: 'CMIP6 global-mean CO₂ concentrations for SSP1-1.9 to SSP5-8.5 (Meinshausen et al., 2020)', prjPeriod: '2015–2100',
+  };
+
+  // National ──────────────────────────────────────────────────────────────────────────────────────────────
+  S['N1.1'] = { desc: 'Annual mean air temperature at the national station as anomalies from 1961–1990, the 10 warmest years and the linear trend.',
+    source: ghcnT + '; ENSO phase from ONI', period: stationPeriod, ...csiro };
+  S['N1.2'] = { desc: 'Annual mean daily minimum and maximum temperature and the diurnal temperature range, with trends.',
+    source: ghcnT, period: stationPeriod, ...csiro };
+  S['N1.3'] = { desc: 'ETCCDI percentile indices: hot days (TX90p), cold nights (TN10p), warm nights (TN90p) and cold days (TX10p) per year.',
+    source: ghcnT, period: stationPeriod, ...csiro };
+  S['N2.1'] = { desc: 'Annual, dry-season (Nov–Apr) and wet-season (May–Oct) rainfall as anomalies from 1961–1990, the 10 wettest years and trends.',
+    source: ghcnP + '; ENSO phase from ONI', period: stationPeriod, ...csiro };
+  S['N2.2'] = { desc: 'Dry days (< 1 mm) per year and the maximum and mean length of consecutive dry spells.',
+    source: ghcnP, period: stationPeriod, ...csiro };
+  S['N2.3'] = { desc: 'Wet days (> 1 mm) and heavy-rainfall days (above the 95th percentile) per year.',
+    source: ghcnP, period: stationPeriod, ...csiro };
+  S['N3.1'] = { desc: 'Tropical cyclones passing near the site: tracks, annual counts by category and ENSO composites.',
+    source: ibtracs, period: '1950–present (also summarised from 1979)',
+    prj: 'Historical tracks shifted 1.13° poleward (projected genesis-latitude migration, Li & Zhou, 2024)',
+    prjPeriod: 'Future climate (single projected shift, no time series)' };
+  S['N3.2'] = { desc: 'Severe tropical cyclones (Category 3+) near the site: tracks, counts through time and relation to ENSO.',
+    source: ibtracs, period: '1950–present (also summarised from 1979)' };
+  S['N4.1'] = { desc: 'Rate and total change of absolute (satellite altimetry) and relative (tide gauge) sea level, and its relation to ENSO.',
+    source: 'UHSLC tide gauge (Fast Delivery) and Copernicus Marine L4 altimetry (DUACS); ONI', period: '1993–present (altimetry)', ...ar6 };
+  S['N4.2'] = { desc: 'Detrended sea-level anomalies by storm year at the tide gauge and over the EEZ, with ENSO phases.',
+    source: 'Copernicus Marine L4 altimetry (DUACS) and UHSLC tide gauge; ONI', period: '1993–present (altimetry)' };
+  S['N4.3'] = { desc: 'Days per storm year with hourly sea level above the minor (high-tide) flooding threshold of 30 cm over MHHW.',
+    source: 'UHSLC tide gauge, hourly (Fast Delivery)', period: 'Tide-gauge record (varies by site)', prj: ar6Src + '; observed hourly variability', prjPeriod: ar6.prjPeriod };
+  S['N4.4'] = { desc: 'Ranking of the highest daily sea levels recorded at the tide gauge, with their dates and ENSO phase.',
+    source: 'UHSLC tide gauge, daily (Fast Delivery); ONI', period: 'Tide-gauge record (varies by site)' };
+  S['N5.1'] = { desc: 'Mean sea surface temperature and its trend over the EEZ and at the site, and SST by ENSO phase.',
+    source: 'NOAA OISST v2.1 (0.25°, satellite + in situ)', period: '1981–present',
+    prj: 'CMIP6 multi-model ensemble, SSP1-2.6 to SSP5-8.5', prjPeriod: 'To 2100; global warming levels' };
+  S['N5.2'] = { desc: 'Degree Heating Weeks (accumulated heat stress) and days per year at each coral-bleaching alert level.',
+    source: 'NOAA Coral Reef Watch daily 5 km virtual station', period: '1985–present' };
+  S['N5.3'] = { desc: 'Marine heatwaves (Hobday et al., 2016) over the EEZ and at the site: events, frequency, duration, intensity and trends.',
+    source: 'NOAA OISST v2.1 daily (0.25°); climatology 1983–2012', period: '1982–present', ...mhwPrj };
+  S['N6.1'] = { desc: 'Surface ocean pH (acidification) near the site: mean, trend, time series and ENSO composites.',
+    source: bgc, period: '1993–present',
+    prj: 'CMIP6 surface pH from the IPCC AR6 Interactive Atlas and ' + jiangSrc,
+    prjPeriod: 'Warming levels (Atlas); 2020–2100 decadal (Jiang et al.)' };
+  S['N6.2'] = { desc: 'Surface chlorophyll-a concentration (phytoplankton biomass proxy) near the site: mean, trend and time series.',
+    source: occi + ' (NOAA PIFSC OceanWatch)', period: '1998–present' };
+  S['N6.3'] = { desc: 'Estimated phytoplankton size (equivalent spherical diameter) derived from satellite ocean colour near the site.',
+    source: 'NOAA PIFSC OceanWatch experimental MD50 product (satellite ocean colour)', period: '1998–present' };
+  S['N6.4'] = { desc: 'Dissolved oxygen concentration near the site: mean, trend and time series.',
+    source: bgc, period: '1993–present' };
+  S['N6.5'] = { desc: 'Aragonite saturation state of surface seawater (calcification conditions for corals); projections only.',
+    source: '—', period: '—', ...jiang };
+  S['N6.6'] = { desc: 'Sea surface salinity near the site; projections only.', source: '—', period: '—', ...jiang };
+
+  // Regional ──────────────────────────────────────────────────────────────────────────────────────────────
+  S['R1.1'] = { desc: 'Mean air temperature and its trend over the Pacific basin: station trends, ERA5 maps and the EEZ-mean anomaly series.',
+    source: era5, period: '1951–present (stations and ERA5)', ...csiro };
+  S['R1.2'] = { desc: 'Trends in annual minimum and maximum temperature and in the diurnal range at every Pacific station.',
+    source: ghcnReg, period: '1951–present (stations)', ...csiro };
+  S['R1.3'] = { desc: 'Trends in hot days, cold nights, warm nights and cold days at every Pacific station and their station average.',
+    source: ghcnReg, period: '1951–present (stations)', ...csiro };
+  S['R2.1'] = { desc: 'Annual total rainfall and its trend over the Pacific basin: station trends, ERA5 maps and the EEZ-mean series.',
+    source: era5, period: '1980–present (stations and ERA5)', ...csiro };
+  S['R2.2'] = { desc: 'Trends in dry days and in the maximum and mean length of dry spells at every Pacific station.',
+    source: ghcnReg, period: '1980–present (stations)', ...csiro };
+  S['R2.3'] = { desc: 'Trends in wet days and heavy-rainfall days at every Pacific station.',
+    source: ghcnReg, period: '1980–present (stations)', ...csiro };
+  S['R3.1'] = { desc: 'Tropical-cyclone tracks by genesis subregion, track density and its change between periods.',
+    source: 'IBTrACS v04r01 best tracks (NOAA NCEI)', period: '1981–present',
+    prj: 'CMIP6-HighResMIP storm tracks (4 models, TRACK and TempestExtremes), SSP5-8.5', prjPeriod: '2020–2050 vs 1980–2010' };
+  S['R3.2'] = { desc: 'Annual number of tropical cyclones per subregion and their composition by intensity category.',
+    source: 'IBTrACS v04r01 best tracks (NOAA NCEI)', period: '1981–present',
+    prj: 'CMIP6-HighResMIP storm tracks (4 models, TRACK and TempestExtremes), SSP5-8.5', prjPeriod: '2020–2050 vs 1980–2010' };
+  S['R4.1'] = { desc: 'Sea-level trends and total change over the Pacific from altimetry, with relative trends at every tide gauge.',
+    source: 'Copernicus Marine L4 altimetry (DUACS, monthly) and UHSLC tide gauges', period: '1993–present', ...ar6 };
+  S['R4.2'] = { desc: 'Minor (high-tide) flooding days per storm year at the long-record Pacific tide gauges.',
+    source: 'UHSLC tide gauges, hourly (Fast Delivery)', period: '1983–present' };
+  S['R5.1'] = { desc: 'Mean sea surface temperature, its trend and five-year winter (DJF) anomalies over the Pacific.',
+    source: 'NOAA OISST v2.1 monthly (0.25°)', period: '1982–present', ...csiro };
+  S['R5.2'] = { desc: 'Marine-heatwave days, frequency, duration and intensity over the Pacific, their trends and ENSO anomalies.',
+    source: 'NOAA OISST v2.1 daily (2° subsample); climatology 1983–2012', period: '1982–present', ...mhwPrj };
+  S['R6.1'] = { desc: 'Surface ocean pH over the Pacific: mean, trend, seasonal cycle and ENSO anomalies.',
+    source: bgc, period: '1993–present', prj: 'CMIP6 surface pH from the IPCC AR6 Interactive Atlas and ' + jiangSrc,
+    prjPeriod: 'Warming levels (Atlas); 2020–2100 decadal (Jiang et al.)' };
+  S['R6.2'] = { desc: 'Surface chlorophyll-a over the Pacific: mean, trend, seasonal cycle and ENSO anomalies.', source: bgc, period: '1993–present' };
+  S['R6.3'] = { desc: 'Median phytoplankton size (MD50) over the Pacific: mean, trend, seasonal cycle and ENSO anomalies.',
+    source: 'NOAA PIFSC OceanWatch experimental MD50 product (satellite ocean colour)', period: '1998–present' };
+  S['R6.4'] = { desc: 'Phytoplankton biomass (carbon) over the Pacific: mean, trend, seasonal cycle and ENSO anomalies.', source: bgc, period: '1993–present' };
+  S['R6.5'] = { desc: 'Dissolved oxygen over the Pacific: mean, trend, seasonal cycle and ENSO anomalies.', source: bgc, period: '1993–present' };
+  S['R6.6'] = { desc: 'Aragonite saturation state of surface seawater over the Pacific; projections only.', source: '—', period: '—', ...jiang };
+  S['R6.7'] = { desc: 'Sea surface salinity over the Pacific; projections only.', source: '—', period: '—', ...jiang };
+
+  // Implications (`impacts`): what changes in the indicator mean for people, ecosystems and economic sectors
+  // (fisheries, tourism, health and livelihoods, shipping, infrastructure and damages). Shown under the description.
+  const I = {
+    co2: 'Main driver of warming, sea-level rise and ocean acidification; sets the pace of every other impact listed here and is the reference for mitigation targets.',
+    tmean: 'Heat stress on people and outdoor workers, higher energy demand for cooling, lower crop and livestock productivity, more favourable conditions for disease vectors (dengue), and less comfortable conditions for tourism.',
+    tminmax: 'Warmer nights reduce recovery from daytime heat (health risk for the elderly and children); higher maxima affect labour productivity, crops, water demand and electricity grids.',
+    hotcold: 'More hot days and warm nights increase heat-related illness, cooling costs and water demand; fewer cold nights shift pest and disease seasons in agriculture.',
+    rain: 'Controls freshwater supply (rain-fed tanks, reservoirs and groundwater lenses), agriculture and hydropower; wetter or drier years affect water security, food production and tourism capacity.',
+    dry: 'Longer dry spells lead to water rationing, crop and livestock losses, wildfire risk on high islands, saltwater intrusion in atoll groundwater and higher reliance on imported water and food.',
+    heavy: 'Flash floods, landslides, erosion and sediment runoff onto reefs; damage to roads, houses and crops, water contamination and outbreaks of water-borne disease.',
+    tc: 'Destructive winds, storm surge and flooding: loss of life, damage to housing, power, ports and crops, disruption of shipping, flights and tourism, and long recovery costs (often a large share of GDP in small islands).',
+    tcSevere: 'Category 3+ storms cause most of the damage and casualties; they set design standards for buildings and infrastructure, insurance and disaster-risk financing, and emergency planning.',
+    tcRegional: 'Shifts in where cyclones form and travel move risk to new islands and shipping routes, with consequences for insurance, port operations, fisheries vessels and regional disaster response.',
+    slr: 'Coastal erosion, flooding of low-lying land, saltwater intrusion into groundwater and taro pits, and threats to ports, airports, roads, housing and tourism beaches; may force relocation of communities.',
+    slAnom: 'Periods of high sea level (often La Niña in the west Pacific) amplify king tides, erosion and flooding; low sea level (El Niño) exposes and kills shallow reef flats.',
+    flood: 'Recurrent "sunny-day" flooding of roads, homes and coastal infrastructure, salinisation of soils and wells, disruption of daily life and transport; an early warning of permanent inundation.',
+    extremeSl: 'The highest water levels define flooding risk for ports, seawalls, airports and coastal housing, and are the basis for engineering design levels and coastal planning.',
+    sst: 'Warmer oceans move tuna stocks (key fishing licence revenue), increase coral bleaching risk, fuel stronger tropical cyclones and affect reef tourism and coastal food security.',
+    dhw: 'Accumulated heat stress causes coral bleaching and mortality, reducing reef fisheries, coastal protection against waves and the dive and snorkel tourism the reefs support.',
+    mhw: 'Marine heatwaves cause coral bleaching, fish die-offs and shifts of pelagic fish; they hit reef fisheries, aquaculture (pearls, seaweed) and marine tourism.',
+    ph: 'Acidification weakens coral and shellfish skeletons, slowing reef growth and recovery; it threatens reef fisheries, pearl and shellfish aquaculture and the coastal protection reefs provide.',
+    chl: 'Chlorophyll indicates the base of the marine food web; changes alter where and how much fish (including tuna) can be caught, and blooms can affect water quality.',
+    phyto: 'A shift towards smaller phytoplankton means less energy reaching fish, reducing the productivity of fisheries.',
+    o2: 'Lower oxygen compresses the habitat of tuna and other fish towards the surface, changing catchability and stock distribution, and stresses reef and coastal species.',
+    arag: 'Low aragonite saturation makes it harder for corals, shellfish and plankton to build shells and skeletons, weakening reefs, fisheries and pearl aquaculture.',
+    sal: 'Salinity changes reflect rainfall and ocean circulation shifts; they affect coastal ecosystems, larval fish and the distribution of tuna and other pelagic fish.',
+  };
+  const impacts = {
+    '0.1': I.co2, '1.1': I.tmean, '1.2': I.tminmax, '1.3': I.hotcold, '2.1': I.rain, '2.2': I.dry, '2.3': I.heavy,
+  };
+  Object.entries(impacts).forEach(([k, v]) => ['N', 'R'].forEach(p => { if (S[p + k]) S[p + k].impacts = v; }));
+  Object.assign(S['N3.1'], { impacts: I.tc });
+  Object.assign(S['N3.2'], { impacts: I.tcSevere });
+  Object.assign(S['R3.1'], { impacts: I.tcRegional });
+  Object.assign(S['R3.2'], { impacts: I.tc });
+  Object.assign(S['N4.1'], { impacts: I.slr });
+  Object.assign(S['N4.2'], { impacts: I.slAnom });
+  Object.assign(S['N4.3'], { impacts: I.flood });
+  Object.assign(S['N4.4'], { impacts: I.extremeSl });
+  Object.assign(S['R4.1'], { impacts: I.slr });
+  Object.assign(S['R4.2'], { impacts: I.flood });
+  Object.assign(S['N5.1'], { impacts: I.sst });
+  Object.assign(S['N5.2'], { impacts: I.dhw });
+  Object.assign(S['N5.3'], { impacts: I.mhw });
+  Object.assign(S['R5.1'], { impacts: I.sst });
+  Object.assign(S['R5.2'], { impacts: I.mhw });
+  Object.assign(S['N6.1'], { impacts: I.ph });
+  Object.assign(S['N6.2'], { impacts: I.chl });
+  Object.assign(S['N6.3'], { impacts: I.phyto });
+  Object.assign(S['N6.4'], { impacts: I.o2 });
+  Object.assign(S['N6.5'], { impacts: I.arag });
+  Object.assign(S['N6.6'], { impacts: I.sal });
+  Object.assign(S['R6.1'], { impacts: I.ph });
+  Object.assign(S['R6.2'], { impacts: I.chl });
+  Object.assign(S['R6.3'], { impacts: I.phyto });
+  Object.assign(S['R6.4'], { impacts: I.chl });
+  Object.assign(S['R6.5'], { impacts: I.o2 });
+  Object.assign(S['R6.6'], { impacts: I.arag });
+  Object.assign(S['R6.7'], { impacts: I.sal });
+})();

@@ -1,5 +1,8 @@
 # Air temperature
 
+```{include} ../../../_background/air_temperature.md
+```
+
 Projected near-surface air temperature at the selected site from the CSIRO CMIP6 multi-model ensemble (grid cell nearest to the site on a common 1° grid). Results are shown as time series and at global warming levels computed in [`../00_warming_levels.ipynb`](../00_warming_levels.ipynb).
 
 ## Notebooks in this section

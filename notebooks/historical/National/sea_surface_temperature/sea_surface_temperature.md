@@ -1,6 +1,9 @@
 # Sea-surface temperature
 
-Sea-surface temperature (SST) describes thermal conditions at the ocean surface and is an important indicator of climate change, ENSO variability and stress on marine ecosystems. The national workflow restricts the gridded SST product to a selected Pacific Island country's exclusive economic zone (EEZ).
+```{include} ../../../_background/sea_surface_temperature.md
+```
+
+The national workflow restricts the gridded SST product to a selected Pacific Island country's exclusive economic zone (EEZ).
 
 ## Open the analysis
 

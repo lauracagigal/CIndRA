@@ -25,11 +25,6 @@ The complete source repository is available at [github.com/lauracagigal/CIndRA](
   <p>Compare climate and ocean conditions across Pacific stations, countries, EEZs and tropical-cyclone subregions.</p>
 </a>
 
-<a href="assistant.html" class="dashboard-card cyclone">
-  <h3>CIndRA Assistant</h3>
-  <p>Learn how the climate-indicator assistant is structured, how to use its specialized skills and how to keep its knowledge current.</p>
-</a>
-
 <a href="references.html" class="dashboard-card setup">
   <h3>References</h3>
   <p>Consult the principal datasets, scientific literature and supporting resources used throughout the analyses.</p>

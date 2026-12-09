@@ -1,5 +1,8 @@
 # Regional marine biochemistry
 
+```{include} ../../../_background/biochemistry.md
+```
+
 These workflows compare surface-ocean biogeochemical conditions across the Pacific and its EEZs. Each notebook uses the same regional layout: long-term mean, linear trend, seasonal climatology and anomalies, an area-weighted time series, three ENSO-phase anomaly maps relative to the complete-period mean, and an EEZ summary table.
 
 The annual regional series are interactive: move over the figure to inspect values, zoom into a period or hide traces from the legend. The trend is continuous when statistically significant (`p < 0.05`) and dashed otherwise; its rate and significance are reported in the legend.

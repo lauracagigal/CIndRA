@@ -1,6 +1,9 @@
 # Regional tropical cyclones
 
-Tropical-cyclone climatology differs substantially across the Pacific. This workflow uses the all-basin NOAA IBTrACS archive to compare the Western North, Central North, Western South and Central South Pacific with a consistent classification and analysis period.
+```{include} ../../../_background/tropical_cyclones.md
+```
+
+This workflow uses the all-basin NOAA IBTrACS archive to compare the Western North, Central North, Western South and Central South Pacific with a consistent classification and analysis period.
 
 ## Open the analysis
 

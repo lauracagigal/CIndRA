@@ -1,0 +1,6 @@
+indicator,mean,trend_per_decade,ci95_per_decade
+Event count,2.8095,1.29,0.4775
+MHW days,54.2619,42.328,11.7164
+Mean duration,14.2859,7.8217,3.1316
+Mean maximum intensity,1.2578,-0.0321,0.07
+Cumulative intensity,14.8726,8.223,3.8906

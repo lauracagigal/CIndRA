@@ -1,6 +1,9 @@
 # Rainfall
 
-Rainfall availability and extremes influence water security, agriculture, ecosystems and flood risk across Pacific islands. This section uses quality-controlled daily station observations and applies completeness filters before calculating annual indicators.
+```{include} ../../../_background/rainfall.md
+```
+
+This section uses quality-controlled daily station observations and applies completeness filters before calculating annual indicators.
 
 Run the [national atmosphere setup](../00_site_setup.ipynb) first to select the station and create the cached precipitation record.
 

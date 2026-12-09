@@ -1,20 +1,29 @@
 # Air temperature
 
-Surface air temperature is a primary measure of climate change. It is influenced by solar radiation, greenhouse gases and land-use change, and it affects human health, agriculture and energy demand for cooling (USGCRP, 2017; IPCC, 2021).
+```{include} ../../../_background/air_temperature.md
+```
 
-Observations come from meteorological stations, ships, buoys and satellites. Temperature is typically described through **mean**, **minimum** and **maximum** values. Common extremes indicators include the number of **hot days**, **cold nights**, **warm nights** and **cold days**, as well as heat-index or wet-bulb metrics of human comfort.
-
-Because of the moderating influence of the ocean, many Pacific Island sites have a small annual temperature range (on the order of 1 °C; Miles et al., 2020). Even modest warming increases heat stress and cooling needs, especially when humidity is high.
+Run the [national atmosphere setup](../00_site_setup.ipynb) first — it is shared with the rainfall notebooks and creates the cached GHCN `TMIN` / `TMAX` record. Analysis notebooks load the cached pickle and site JSON — they do not re-download data.
 
 ## Notebooks in this section
 
-| Notebook | Indicator |
-|---|---|
-| [`../00_site_setup.ipynb`](../00_site_setup.ipynb) | Define the site, download and cache GHCN `TMIN` / `TMAX` (and `PRCP` for the rainfall notebooks) |
-| `a_mean_temperature.ipynb` | Annual mean temperature, anomalies and ENSO (ONI) |
-| `b_min_max_temperature.ipynb` | Annual TMIN / TMAX and diurnal range |
-| `c_hot_cold_days.ipynb` | Hot days (TX90p), cold nights (TN10p), warm nights (TN90p) and cold days (TX10p) |
+<div class="dashboard-grid">
 
-Run [`../00_site_setup.ipynb`](../00_site_setup.ipynb) first — it is shared with the `rainfall/` notebooks, one level up in `notebooks/historical/`. Analysis notebooks load the cached pickle and site JSON — they do not re-download data.
+<a href="a_mean_temperature.html" class="dashboard-card atmosphere">
+  <h3>Mean temperature</h3>
+  <p>Annual mean temperature, anomalies and their relationship with ENSO (ONI).</p>
+</a>
+
+<a href="b_min_max_temperature.html" class="dashboard-card atmosphere">
+  <h3>Minimum and maximum temperature</h3>
+  <p>Annual minimum and maximum temperature and the diurnal temperature range.</p>
+</a>
+
+<a href="c_hot_cold_days.html" class="dashboard-card atmosphere">
+  <h3>Hot days and cold nights</h3>
+  <p>Hot days (TX90p), cold nights (TN10p), warm nights (TN90p) and cold days (TX10p).</p>
+</a>
+
+</div>
 
 **Hot / cold days and nights:** hot days exceed the 90th percentile of daily maximum temperature for that calendar day in 1961–1990; cold nights fall below the 10th percentile of daily minimum temperature for that calendar day in the same period. Warm nights (TN90p) are days whose minimum temperature exceeds the calendar-day 90th percentile of minimum temperature, and cold days (TX10p) are days whose maximum temperature falls below the calendar-day 10th percentile of maximum temperature.

@@ -1,6 +1,9 @@
 # Ocean biochemistry
 
-Ocean biochemistry connects physical climate variability with marine ecosystems. This section analyses four complementary indicators within the selected national exclusive economic zone (EEZ): surface-ocean pH, chlorophyll-a concentration, estimated median phytoplankton size and subsurface dissolved oxygen.
+```{include} ../../../_background/biochemistry.md
+```
+
+This section analyses four complementary indicators within the selected national exclusive economic zone (EEZ): surface-ocean pH, chlorophyll-a concentration, estimated median phytoplankton size and subsurface dissolved oxygen.
 
 ## Open an analysis
 
@@ -39,7 +42,3 @@ The cached input datasets are stored under `data/biochemistry/`; figures are wri
 ```{note}
 Biogeochemical indicators are derived from complementary satellite and model products. Differences in source, depth, spatial resolution and observational coverage should be considered when comparing indicators.
 ```
-
-## Context
-
-Ocean pH reflects acidification associated with uptake of atmospheric carbon dioxide. Chlorophyll-a is commonly used as a proxy for phytoplankton abundance, while phytoplankton size provides additional information about food-web structure. Subsurface oxygen is an indicator of marine habitat quality and the risk of hypoxic conditions. These variables can also respond to ENSO-driven changes in circulation, mixing, upwelling and air–sea exchange.

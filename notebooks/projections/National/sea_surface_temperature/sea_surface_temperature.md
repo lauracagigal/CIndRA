@@ -1,5 +1,8 @@
 # Sea-surface temperature
 
+```{include} ../../../_background/sea_surface_temperature.md
+```
+
 Projected sea surface temperature averaged over the selected country's EEZ and at the site, and projected marine heatwave days by category.
 
 ## Notebooks in this section

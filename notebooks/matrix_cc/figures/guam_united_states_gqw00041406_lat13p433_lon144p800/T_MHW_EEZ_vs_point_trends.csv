@@ -1,0 +1,6 @@
+indicator,mean_EEZ,trend_per_decade_EEZ,ci95_per_decade_EEZ,mean_point,trend_per_decade_point,ci95_per_decade_point
+Event count,2.8095,1.2819,0.5352,3.0476,1.4342,0.4932
+MHW days,67.9762,52.4795,14.5957,43.2857,32.8223,8.9394
+Mean duration,17.5097,12.9891,7.3429,10.6389,5.3298,1.795
+Mean maximum intensity,0.9057,0.045,0.0391,1.2645,-0.0672,0.0466
+Cumulative intensity,15.2693,12.7256,7.7294,10.7178,4.7607,1.7476

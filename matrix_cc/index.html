@@ -32,6 +32,11 @@
     --mat-hero: linear-gradient(135deg, #1f2937 0%, #57534e 55%, #b45309 100%);
     --nat-hero: linear-gradient(135deg, #0b3d5c 0%, #0e7c86 55%, #3aa17e 100%);
     --reg-hero: linear-gradient(135deg, #1e1b4b 0%, #3730a3 50%, #7c3aed 100%);
+    /* start page: background, Matrix card and the other cards (light theme) */
+    --land-bg: linear-gradient(120deg, #2f5d73 0%, #3a7f86 38%, #55609e 72%, #7a68b3 100%);
+    --land-mx: linear-gradient(120deg, #45428f 0%, #5552ad 50%, #6f58b5 100%);
+    --land-mx-hover: linear-gradient(120deg, #4b48a0 0%, #5d5abd 50%, #7a62c2 100%);
+    --land-card: rgba(255,255,255,.1);
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
@@ -41,6 +46,10 @@
       --warn: #e6b94a; --warn-soft: #3a2f12;
       --shadow: 0 1px 2px rgba(0,0,0,.3), 0 4px 16px rgba(0,0,0,.25);
       --reg-accent: #a5a1ff; --reg-soft: #28264f; --mat-accent: #f5b454; --mat-soft: #3a2a12;
+      --land-bg: linear-gradient(120deg, #0d1b26 0%, #10363d 38%, #1b1f45 72%, #2a2150 100%);
+      --land-mx: linear-gradient(120deg, #24225a 0%, #2d2a72 50%, #3b2a78 100%);
+      --land-mx-hover: linear-gradient(120deg, #2b2968 0%, #363383 50%, #463389 100%);
+      --land-card: rgba(255,255,255,.06);
     }
   }
   :root[data-theme="dark"] {
@@ -50,6 +59,10 @@
     --warn: #e6b94a; --warn-soft: #3a2f12;
     --shadow: 0 1px 2px rgba(0,0,0,.3), 0 4px 16px rgba(0,0,0,.25);
     --reg-accent: #a5a1ff; --reg-soft: #28264f; --mat-accent: #f5b454; --mat-soft: #3a2a12;
+    --land-bg: linear-gradient(120deg, #0d1b26 0%, #10363d 38%, #1b1f45 72%, #2a2150 100%);
+    --land-mx: linear-gradient(120deg, #24225a 0%, #2d2a72 50%, #3b2a78 100%);
+    --land-mx-hover: linear-gradient(120deg, #2b2968 0%, #363383 50%, #463389 100%);
+    --land-card: rgba(255,255,255,.06);
   }
   body[data-scale="regional"] { --accent: var(--reg-accent); --accent-soft: var(--reg-soft); }
   body[data-scale="matrix"] { --accent: var(--mat-accent); --accent-soft: var(--mat-soft); }
@@ -80,6 +93,8 @@
     background: rgba(255,255,255,.14); color: #fff; font-size: 13px; font-weight: 500; border: 1px solid rgba(255,255,255,.25); cursor: pointer;
   }
   .pill-link:hover { background: rgba(255,255,255,.24); text-decoration: none; }
+  .hero-links { gap: 10px; }
+  .hero-links .pill-link { padding: 8px 16px; font-size: 15px; }
   .notice { margin-top: 14px; display: inline-block; font-size: 12.5px; background: rgba(0,0,0,.18); padding: 4px 10px; border-radius: 6px; }
 
   body[data-scale="regional"] .hero { background: var(--reg-hero); }
@@ -108,16 +123,20 @@
 
   /* ── Landing: nothing chosen yet ── */
   body[data-scale="none"] .hero {
-    background: linear-gradient(120deg, #0b3d5c 0%, #0e7c86 38%, #3730a3 72%, #7c3aed 100%);
+    background: var(--land-bg);
     min-height: 100vh; padding-bottom: 48px; display: flex; flex-direction: column;
   }
   body[data-scale="none"] .hero .wrap { width: 100%; flex: 1; display: flex; flex-direction: column; }
-  body[data-scale="none"] .hero h1 { margin-top: 12vh; font-size: clamp(30px, 3.4vw, 44px); max-width: 1240px; }
-  body[data-scale="none"] .hero p { font-size: 17px; }
+  body[data-scale="none"] .hero h1 { margin-top: 12vh; font-size: clamp(30px, 3.4vw, 44px); max-width: 1240px; text-align: center; }
+  /* intro text centred over the cards (which span at most 1240px) */
+  body[data-scale="none"] .hero p { font-size: 17px; text-align: center; max-width: 820px;
+    margin-left: max(0px, calc((min(100%, 1240px) - 820px) / 2)); }
   body[data-scale="none"] .notice { align-self: flex-start; }
+  /* landing: notice centred under the cards (which span at most 1240px) */
+  body[data-scale="none"] .back-row { justify-content: center; max-width: 1240px; }
   body[data-scale="none"] .scale-switch { max-width: 1240px; gap: 20px; margin: 36px 0 28px; }
   body[data-scale="none"] .scale-btn {
-    flex-direction: column; gap: 8px; padding: 16px 20px; border-radius: 16px; background: rgba(255,255,255,.1);
+    flex-direction: column; gap: 8px; padding: 16px 20px; border-radius: 16px; background: var(--land-card);
     backdrop-filter: blur(6px);
   }
   body[data-scale="none"] .scale-btn:hover { background: #fff; color: #15202b; transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,.25); }
@@ -131,20 +150,24 @@
   body[data-scale="none"] .scale-switch { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   body[data-scale="none"] .scale-btn[data-scale="matrix"] {
     order: -1; grid-column: 1 / -1; flex-direction: row; align-items: center; gap: 18px; padding: 20px 26px;
-    background: linear-gradient(120deg, #312e81 0%, #4338ca 50%, #6d28d9 100%);
-    border-color: rgba(255,255,255,.4); box-shadow: 0 10px 30px rgba(67,56,202,.4);
+    background: var(--land-mx);
+    border-color: rgba(255,255,255,.4); box-shadow: 0 10px 30px rgba(69,66,143,.3);
   }
   body[data-scale="none"] .scale-btn[data-scale="matrix"]:hover {
-    background: linear-gradient(120deg, #3730a3 0%, #4f46e5 50%, #7c3aed 100%); color: #fff;
+    background: var(--land-mx-hover); color: #fff;
     box-shadow: 0 16px 38px rgba(79,70,229,.5);
   }
   body[data-scale="none"] .scale-btn[data-scale="matrix"]:hover svg { color: #fff; }
   body[data-scale="none"] .scale-btn[data-scale="matrix"] svg { width: 42px; height: 42px; }
   body[data-scale="none"] .scale-btn[data-scale="matrix"] b { font-size: 26px; }
-  body[data-scale="none"] .scale-btn[data-scale="matrix"] small { font-size: 14.5px; opacity: .92; }
+  body[data-scale="none"] .scale-btn[data-scale="matrix"] small { font-size: 15px; opacity: .92; }
+  /* Landing cards (Matrix, National, Regional): icon and text centred */
+  body[data-scale="none"] .scale-btn { align-items: center; justify-content: center; text-align: center; }
+  body[data-scale="none"] .scale-btn > span { display: flex; flex-direction: column; align-items: center; }
+  body[data-scale="none"] .scale-btn[data-scale="matrix"] { flex-direction: column; gap: 10px; padding: 26px 26px; }
   @media (max-width: 900px) {
     body[data-scale="none"] .scale-switch { grid-template-columns: minmax(0, 1fr); }
-    body[data-scale="none"] .scale-btn[data-scale="matrix"] { flex-direction: column; align-items: flex-start; padding: 16px 20px; }
+    body[data-scale="none"] .scale-btn[data-scale="matrix"] { flex-direction: column; align-items: center; padding: 18px 20px; }
   }
   body[data-scale="none"] .scale-meta { display: block; font-style: normal; font-size: 13px; opacity: .75; margin-top: 6px; }
   body[data-scale="none"] .scale-cta { display: inline-block; margin-top: 8px; font-weight: 600; font-size: 13.5px; }
@@ -161,13 +184,18 @@
   body[data-scale="matrix"] .layout { display: none; }
   .matrix-view { display: none; margin-top: -64px; position: relative; z-index: 5; margin-bottom: 40px; }
   body[data-scale="matrix"] .matrix-view { display: block; }
+  /* Steps 1 and 2: two separate boxes, each with a numbered header band */
   .mx-pick {
-    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow);
-    padding: 18px 20px; margin-bottom: 16px; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 24px;
+    margin-bottom: 16px; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 18px; align-items: stretch;
   }
-  .mx-step { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
-  .mx-step-h { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--text); }
-  .mx-num { width: 22px; height: 22px; border-radius: 50%; background: var(--accent); color: #fff; display: inline-grid; place-items: center; font-size: 12px; letter-spacing: 0; }
+  .mx-step {
+    display: flex; flex-direction: column; gap: 12px; min-width: 0;
+    background: var(--surface); border: 1px solid var(--border); border-top: 4px solid var(--accent);
+    border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px 20px 20px;
+  }
+  .mx-step-h { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--text);
+    padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+  .mx-num { width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: #fff; display: inline-grid; place-items: center; font-size: 15px; letter-spacing: 0; flex: none; }
   .mx-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .mx-opts button {
     display: flex; gap: 12px; align-items: center; text-align: left; padding: 12px 14px; border-radius: 12px; cursor: pointer;
@@ -180,14 +208,18 @@
   .mx-opts button.on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
   #mxSite { font-size: 16px; font-weight: 600; padding: 13px 14px; border: 2px solid var(--accent); border-radius: 12px; width: 100%; }
   .mx-domain { font-size: 15px; font-weight: 600; padding: 13px 14px; border-radius: 12px; background: var(--surface-2); }
-  .mx-current { font-size: 14px; color: var(--muted); }
+  .mx-current { font-size: 16px; color: var(--muted); }
   .mx-current b { color: var(--text); }
+  .mx-sumlink { display: inline-flex; align-items: center; gap: 6px; margin-top: 4px; padding: 0; border: 0; background: none;
+    color: var(--accent); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
+  .mx-sumlink:hover { text-decoration: underline; }
+  .mx-sumlink svg { width: 16px; height: 16px; }
   @media (max-width: 760px) { .mx-pick, .mx-opts { grid-template-columns: minmax(0, 1fr); } }
   .mx-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
   .mx-toolbar { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; padding: 12px 16px; border-bottom: 1px solid var(--border); }
-  .mx-legend { margin-left: auto; display: flex; gap: 14px; align-items: center; font-size: 12.5px; color: var(--muted); flex-wrap: wrap; }
-  .mx-legend .ico { width: 24px; height: 24px; cursor: default; }
-  .mx-legend .ico svg { width: 13px; height: 13px; }
+  .mx-legend { margin-left: auto; display: flex; gap: 16px; align-items: center; font-size: 14.5px; color: var(--muted); flex-wrap: wrap; }
+  .mx-legend .ico { width: 28px; height: 28px; cursor: default; }
+  .mx-legend .ico svg { width: 15px; height: 15px; }
   .mx-scroll { overflow-x: auto; }
   table.mx { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 14px; min-width: 860px; }
   .mx th {
@@ -199,7 +231,7 @@
   .mx th.sub.first { border-left: 1px solid var(--border); }
   .mx td { padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: middle; }
   .mx tr:hover td.mx-ind, .mx tr:hover td.mx-c { background: var(--surface-2); }
-  .mx td.mx-dom { width: 44px; padding: 0; text-align: center; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+  .mx td.mx-dom { width: 56px; padding: 0; text-align: center; font-size: 17px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
   .mx td.mx-dom span { writing-mode: vertical-rl; transform: rotate(180deg); display: inline-block; padding: 10px 0; }
   .mx td.mx-dom.Atmosphere { background: var(--atmo-soft); color: var(--atmo); }
   .mx td.mx-dom.Ocean { background: var(--ocean-soft); color: var(--ocean); }
@@ -229,6 +261,26 @@
   .tlist { display: flex; flex-wrap: wrap; gap: 10px; padding: 28px; justify-content: center; }
   .tlist .tbtn { background: #eef2f6; border-color: #dde3ea; color: #15202b; font-size: 14px; padding: 9px 14px; }
   .tlist .tbtn:hover { border-color: var(--accent); color: var(--accent); }
+  /* Indicator summary (matrix) */
+  .stage table.dt.isum { font-size: 12.5px; }
+  .stage table.dt.isum th { max-width: none; text-align: center; vertical-align: middle; }
+  .stage table.dt.isum td { vertical-align: top; text-align: left; white-space: normal; min-width: 0; padding: 7px 10px; }
+  .stage table.dt.isum td.code { font-weight: 700; white-space: nowrap; color: #3d4b5a; }
+  .stage table.dt.isum td.name { font-weight: 600; width: 13%; }
+  .stage table.dt.isum td.desc { width: 27%; }
+  .stage table.dt.isum td.desc .imp { margin: 6px 0 0; padding: 5px 8px; border-left: 3px solid #e8a33d; background: #fdf6ea; color: #5a4a2f; font-size: 12px; border-radius: 0 6px 6px 0; }
+  .stage table.dt.isum td.desc .imp b { color: #8a5a10; }
+  .stage table.dt.isum td.src { width: 17%; color: #3d4b5a; }
+  .stage table.dt.isum td.per { width: 10%; font-weight: 600; }
+  .stage table.dt.isum td.per small { display: block; font-weight: 400; color: #7a8794; font-size: 11px; }
+  .stage table.dt.isum td.prj { width: 17%; color: #3d4b5a; }
+  .stage table.dt.isum td.pper { width: 11%; }
+  .stage table.dt.isum th.grp { text-align: center; border-left: 1px solid #dde3ea; }
+  .stage table.dt.isum th.sub { font-size: 10.5px; }
+  .stage table.dt.isum th.first, .stage table.dt.isum td.src, .stage table.dt.isum td.prj { border-left: 1px solid #e3e8ee; }
+  .stage table.dt.isum thead tr:nth-child(2) th { top: 31px; }
+  .stage table.dt.isum tr.na td { color: #9aa6b2; }
+  .stage table.dt.isum tr.na td.name::after { content: ' · no products for this site'; font-weight: 400; font-size: 11.5px; }
 
   /* ── Scope card (site / region + map) ── */
   .scope { margin-top: -64px; position: relative; z-index: 5; }
@@ -450,7 +502,20 @@
   .btn:hover { text-decoration: none; filter: brightness(1.08); }
   .btn.ghost { background: var(--surface-2); color: var(--text); }
   .btn svg { width: 15px; height: 15px; }
-  .counter { font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  /* one tab per product of the indicator opened from the Matrix; the current one is highlighted */
+  .dialog-tabs { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; padding: 10px 16px; border-bottom: 1px solid var(--border); background: var(--surface-2); }
+  .dialog-tabs[hidden] { display: none; }
+  .dialog-tabs button {
+    display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; cursor: pointer;
+    border: 1.5px solid var(--border); background: var(--surface); color: var(--text); font: inherit; font-size: 13.5px; font-weight: 500;
+    transition: border-color .15s, background .15s, color .15s;
+  }
+  .dialog-tabs button:hover { border-color: var(--accent); }
+  .dialog-tabs button .n { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; font-size: 11.5px; font-weight: 700;
+    background: var(--surface-2); color: var(--muted); }
+  .dialog-tabs button.on { border-color: var(--accent); background: var(--accent); color: #fff; font-weight: 600; }
+  .dialog-tabs button.on .n { background: rgba(255,255,255,.25); color: #fff; }
+  .counter { font-size: 16px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
 
   /* Product record (CMPLV source-of-record) */
   .rec { align-self: start; width: 100%; max-width: 980px; margin: 0 auto; padding: 22px 26px 30px; color: #15202b; font-size: 14px; line-height: 1.5; }
@@ -490,7 +555,7 @@
 <header class="hero">
   <div class="wrap">
     <div class="hero-top">
-      <button type="button" class="brand" id="homeBtn" title="Back to the start page">CIndRA · Pacific Islands Climate Indicators</button>
+      <button type="button" class="brand" id="homeBtn" title="Back to the start page">Pacific Islands Climate Indicators</button>
       <div class="hero-links">
         <a class="pill-link" id="bookLink" target="_blank" rel="noopener">Jupyter Book ↗</a>
         <a class="pill-link" href="https://github.com/lauracagigal/CIndRA" target="_blank" rel="noopener">GitHub ↗</a>
@@ -512,7 +577,7 @@
       </button>
       <button type="button" class="scale-btn" role="tab" data-scale="matrix">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg>
-        <span><b>Matrix</b><small>Key Indicators in one table: which maps, plots and tables exist</small>
+        <span><b>Matrix of Key Indicators</b><small>National and regional key indicators in one table: see at a glance which maps, plots and tables exist for each one</small>
           <em class="scale-meta" id="metaMatrix"></em><span class="scale-cta">Open the overview →</span></span>
       </button>
     </div>
@@ -527,7 +592,7 @@
   <div class="wrap">
     <div class="mx-pick">
       <div class="mx-step">
-        <div class="mx-step-h"><span class="mx-num">1</span>Choose the scale</div>
+        <div class="mx-step-h"><span class="mx-num">1</span>Choose the spatial scale</div>
         <div class="mx-opts" id="mxScale" role="tablist">
           <button type="button" data-m="national" role="tab">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
@@ -603,7 +668,6 @@
 
 <footer>
   Developed by <strong>Laura Cagigal</strong> ·
-  <a href="https://github.com/lauracagigal/CIndRA" target="_blank" rel="noopener">CIndRA repository</a> ·
   <a href="https://github.com/lauracagigal/CC_indicators" target="_blank" rel="noopener">CC_indicators</a>
 </footer>
 
@@ -616,6 +680,7 @@
       <span class="counter" id="mCount"></span>
       <button class="iconbtn" id="mClose" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
     </div>
+    <div class="dialog-tabs" id="mTabs" role="tablist" aria-label="Products of this indicator" hidden></div>
     <div class="stage" id="mStage"></div>
     <div class="dialog-foot">
       <p class="cap" id="mCap"></p>
@@ -836,6 +901,12 @@
     lastView = { type: 'product', i };
     $('#mCount').textContent = `${i + 1} / ${viewList.length}`;
     $('#mPrev').style.visibility = $('#mNext').style.visibility = '';
+    // Tabs only for a handful of products of one indicator (a Matrix cell), not for a whole page of products
+    const tabs = $('#mTabs');
+    const oneIndicator = viewList.length > 1 && viewList.length <= 12 && viewList.every(v => v.ind === viewList[0].ind);
+    tabs.hidden = !oneIndicator;
+    tabs.innerHTML = oneIndicator ? viewList.map((v, k) =>
+      `<button type="button" role="tab" data-tab="${k}" class="${k === i ? 'on' : ''}" aria-selected="${k === i}"><span class="n">${k + 1}</span>${esc(v.p.title)}</button>`).join('') : '';
     $('#mActs').insertAdjacentHTML('beforeend', linkBtn());
     showModal();
     setOpenHash('product', url);
@@ -900,7 +971,7 @@
     tableBack = back;
     $('#mTitle').innerHTML = `${esc(title)}<span class="sub">${esc(decodeURI(url).split('/').pop())}</span>`;
     $('#mCount').textContent = '';
-    $('#mPrev').style.visibility = $('#mNext').style.visibility = 'hidden';
+    $('#mPrev').style.visibility = $('#mNext').style.visibility = 'hidden'; $('#mTabs').hidden = true;
     $('#mCap').textContent = '';
     $('#mActs').innerHTML = `${back ? `<button type="button" class="btn ghost" data-tbl-back>← ${esc(back.label)}</button>` : ''}
       <a class="btn" href="${url}" download>${ICONS.dl}Download CSV</a>
@@ -1014,12 +1085,12 @@
     // Validation record.
     const checks = [];
     const chk = (status, label, detail) => checks.push({ status, label, detail });
-    if (!INV) chk('fail', 'Inventory', 'inventory.js not found: run build_inventory_js.py to record run dates, files and code version.');
-    else chk(file ? 'pass' : 'fail', 'Product file', file ? `Found (${fmtSize(file.size)}, generated ${fmtDate(file.modified)}).` : 'Product file missing from the inventory.');
-    chk(meta.methods && meta.methodId ? 'pass' : 'flag', 'Methods note', meta.methods ? `Method ${meta.methodId || '(no ID)'} documented.` : 'Methods note not written yet (records.js).');
-    chk(meta.limitations && meta.limitations.length ? 'pass' : 'flag', 'Limitations note', meta.limitations && meta.limitations.length ? `${meta.limitations.length} limitations documented.` : 'Limitations not written yet (records.js).');
+    if (!INV) chk('fail', 'Inventory', 'Product inventory not available.');
+    else chk(file ? 'pass' : 'fail', 'Product file', file ? `Found (${fmtSize(file.size)}).` : 'Product file missing from the inventory.');
+    chk(meta.methods && meta.methodId ? 'pass' : 'flag', 'Methods note', meta.methods ? (meta.methodId ? `Method ${meta.methodId} documented.` : 'Method documented.') : 'Methods note not written yet.');
+    chk(meta.limitations && meta.limitations.length ? 'pass' : 'flag', 'Limitations note', meta.limitations && meta.limitations.length ? `${meta.limitations.length} limitations documented.` : 'Limitations not written yet.');
     chk(pmeta.units || meta.units ? 'pass' : 'flag', 'Units', pmeta.units || meta.units || 'Units not declared.');
-    chk(period ? 'pass' : 'flag', 'Period', period ? `${period[0]}–${period[1]} (from the supporting tables).` : 'Period not identified from the tables.');
+    chk(period ? 'pass' : 'flag', 'Period', period ? `${period[0]}–${period[1]}.` : 'Period not identified from the tables.');
     const srcOk = sources.length && sources.every(s => s.provider && s.version && s.url);
     chk(srcOk ? 'pass' : 'flag', 'Data sources', sources.length ? (srcOk ? `${sources.length} source(s) with provider, version and URL.` : 'Some sources lack provider, version or URL.') : 'No data source documented.');
     chk(meta.qc ? 'pass' : 'flag', 'QC traceability', meta.qc ? 'QC reference documented.' : 'QC reference not documented.');
@@ -1043,7 +1114,6 @@
 
   function recordHtml(r) {
     const row = (k, v) => `<tr><th>${esc(k)}</th><td>${v}</td></tr>`;
-    const repoLink = r.repo.commit ? `<a href="${esc(r.repo.remote)}/commit/${r.repo.commit}" target="_blank" rel="noopener">${esc(r.repo.short)}</a> (${esc(r.repo.branch)}, ${esc(fmtDate(r.repo.commitDate))})${r.repo.dirty ? ' · <span class="rstat flag">uncommitted changes</span>' : ''}` : '—';
     return `<div class="rec">
       <div class="cover">
         <div class="cover-head"><b>${esc(r.title)}<span class="muted" style="display:block;font-size:13px;font-weight:500">${esc(r.indicator)} · ${esc(r.variable)}</span></b></div>
@@ -1054,12 +1124,11 @@
           ${row('Spatial scope', esc(r.spatial))}
           ${row('Period', r.period ? `${r.period[0]}–${r.period[1]}` : '<span class="muted">Not identified</span>')}
           ${row('Units', r.units ? esc(r.units) : '<span class="muted">Not declared</span>')}
-          ${row('Run date', esc(fmtDate(r.runDate)) + ' <span class="muted">(product file generated)</span>')}
         </table>
       </div>
 
       <h5>Methods note ${r.methodId ? `<span class="eid">${esc(r.methodId)}</span>` : ''}</h5>
-      ${r.methods ? `<p>${esc(r.methods)}</p>` : '<p class="muted">Not documented yet (matrix_cc/records.js).</p>'}
+      ${r.methods ? `<p>${esc(r.methods)}</p>` : '<p class="muted">Not documented yet.</p>'}
       <table>
         ${Object.entries(r.parameters).map(([k, v]) => row(k, esc(v))).join('')}
         ${r.qc ? row('QC reference', esc(r.qc)) : ''}
@@ -1068,12 +1137,11 @@
       </table>
 
       <h5>Limitations note</h5>
-      ${r.limitations.length ? `<ul>${r.limitations.map(l => `<li>${esc(l)}</li>`).join('')}</ul>` : '<p class="muted">Not documented yet (matrix_cc/records.js).</p>'}
+      ${r.limitations.length ? `<ul>${r.limitations.map(l => `<li>${esc(l)}</li>`).join('')}</ul>` : '<p class="muted">Not documented yet.</p>'}
       ${r.issues.map(x => `<div class="issue"><b>${esc(x.id)}</b> · ${esc(x.title)} <span class="rstat ${x.status === 'closed' ? 'pass' : 'flag'}">${esc(x.status)}</span><br>${esc(x.text)}</div>`).join('')}
 
       <h5>Data tables</h5>
-      ${r.tables.length ? `<div>${r.tables.map(t => `<button type="button" class="tbtn" data-rec-table="${t.url}" data-title="${esc(r.indicator + ' — ' + t.title)}">${ICONS.table}${esc(t.title)}${t.current ? ' (this table)' : ''}</button>`).join('')}</div>
-        <p class="muted" style="font-size:12.5px">Tables computed with the same notebook run as this product.</p>` : '<p class="muted">No table linked to this indicator.</p>'}
+      ${r.tables.length ? `<div>${r.tables.map(t => `<button type="button" class="tbtn" data-rec-table="${t.url}" data-title="${esc(r.indicator + ' — ' + t.title)}">${ICONS.table}${esc(t.title)}${t.current ? ' (this table)' : ''}</button>`).join('')}</div>` : '<p class="muted">No table linked to this indicator.</p>'}
 
       <h5>Metadata and provenance</h5>
       <table class="rtab">
@@ -1083,15 +1151,10 @@
           <td>${s.copies.length ? s.copies.map(x => `<code>${esc(x.path.replace(/^\.\.\//, ''))}</code> ${x.data ? esc(fmtDate(x.data.modified)) : '<span class="rstat flag">not found</span>'}`).join('<br>') : '—'}</td></tr>`).join('')
           : '<tr><td colspan="4" class="muted">No data source documented yet.</td></tr>'}</tbody>
       </table>
-      <table style="margin-top:10px">
-        ${row('Code version', repoLink)}
-        ${row('Workflow version', esc(r.workflow))}
-        ${row('Record assembled', `${esc(fmtDate(nowLocal()))} <span class="muted">(inventory built ${esc(fmtDate(r.inventoryDate))})</span>`)}
-      </table>
       <table class="rtab inv" style="margin-top:10px">
-        <thead><tr><th>Output inventory</th><th>File</th><th>Generated</th><th>Size</th><th>SHA-256</th></tr></thead>
-        <tbody>${r.outputs.map(o => `<tr><td>${esc(o.title)}</td><td><code>${esc(o.key.split('/').pop())}</code></td><td>${o.file ? esc(fmtDate(o.file.modified)) : '<span class="rstat fail">missing</span>'}</td>
-          <td>${o.file ? fmtSize(o.file.size) : '—'}</td><td>${o.file ? `<code title="${o.file.sha256}">${o.file.sha256.slice(0, 12)}</code>` : '—'}</td></tr>`).join('')}</tbody>
+        <thead><tr><th>Output inventory</th><th>File</th><th>Size</th><th>SHA-256</th></tr></thead>
+        <tbody>${r.outputs.map(o => `<tr><td>${esc(o.title)}</td><td><code>${esc(o.key.split('/').pop())}</code></td>
+          <td>${o.file ? fmtSize(o.file.size) : '<span class="rstat fail">missing</span>'}</td><td>${o.file ? `<code title="${o.file.sha256}">${o.file.sha256.slice(0, 12)}</code>` : '—'}</td></tr>`).join('')}</tbody>
       </table>
 
       <h5>Validation record <span class="rstat ${r.worst}">${STAT[r.worst]}</span></h5>
@@ -1104,7 +1167,7 @@
     L.push(`# Product record: ${r.title}`, '');
     [['Product ID', r.productId], ['Package ID', r.packageId], ['Indicator', r.indicator], ['Variable', r.variable],
      ['Product profile', `${r.profile} · ${r.kind}`], ['Spatial scope', r.spatial], ['Period', r.period ? `${r.period[0]}–${r.period[1]}` : 'not identified'],
-     ['Units', r.units || 'not declared'], ['Run date', fmtDate(r.runDate)]]
+     ['Units', r.units || 'not declared']]
       .forEach(([k, v]) => L.push(`- **${k}:** ${v}`));
     L.push('', `## Methods note${r.methodId ? ` (${r.methodId})` : ''}`, '', r.methods || '_Not documented._', '');
     Object.entries(r.parameters).forEach(([k, v]) => L.push(`- **${k}:** ${v}`));
@@ -1114,10 +1177,8 @@
     r.issues.forEach(x => L.push(`- **${x.id}** (${x.status}) ${x.title}: ${x.text}`));
     L.push('', '## Metadata and provenance', '', '| Dataset | Provider | Version | URL | Local copy |', '|---|---|---|---|---|');
     r.sources.forEach(s => L.push(`| ${s.dataset} | ${s.provider || ''} | ${s.version || ''} | ${s.url || ''} | ${s.copies.map(x => `${x.path} (${x.data ? fmtDate(x.data.modified) : 'not found'})`).join('; ')} |`));
-    L.push('', `- **Code version:** ${r.repo.commit ? `${r.repo.commit} (${r.repo.branch})${r.repo.dirty ? ', uncommitted changes' : ''}` : '—'}`,
-      `- **Workflow version:** ${r.workflow}`, `- **Inventory built:** ${fmtDate(r.inventoryDate)}`, '',
-      '| Output | File | Generated | Size | SHA-256 |', '|---|---|---|---|---|');
-    r.outputs.forEach(o => L.push(`| ${o.title} | ${o.key} | ${o.file ? fmtDate(o.file.modified) : 'missing'} | ${o.file ? fmtSize(o.file.size) : ''} | ${o.file ? o.file.sha256 : ''} |`));
+    L.push('', '| Output | File | Size | SHA-256 |', '|---|---|---|---|');
+    r.outputs.forEach(o => L.push(`| ${o.title} | ${o.key} | ${o.file ? fmtSize(o.file.size) : 'missing'} | ${o.file ? o.file.sha256 : ''} |`));
     L.push('', `## Validation record: ${STAT[r.worst]}`, '', '| Status | Check | Detail |', '|---|---|---|');
     r.checks.forEach(x => L.push(`| ${STAT[x.status]} | ${x.label} | ${x.detail} |`));
     return L.join('\n') + '\n';
@@ -1138,7 +1199,7 @@
     cur = -1;
     $('#mTitle').innerHTML = `Product record<span class="sub">${esc(r.title)} · ${esc(r.indicator)}</span>`;
     $('#mCount').textContent = '';
-    $('#mPrev').style.visibility = $('#mNext').style.visibility = 'hidden';
+    $('#mPrev').style.visibility = $('#mNext').style.visibility = 'hidden'; $('#mTabs').hidden = true;
     $('#mCap').textContent = 'Source-of-record information (CIndRA CMPLV): methods, limitations, metadata, provenance and validation.';
     $('#mActs').innerHTML = `
       ${lastView ? `<button type="button" class="btn ghost" data-rec-back>${lastView.type === 'table' ? ICONS.table + 'Back to table' : ICONS.chart + 'Back to product'}</button>` : ''}
@@ -1220,6 +1281,7 @@
     if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('ind-head')) { e.preventDefault(); e.target.click(); }
   });
   $('#mClose').onclick = closeModal;
+  $('#mTabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) openProduct(+b.dataset.tab); });
   $('#mPrev').onclick = () => openProduct((cur - 1 + viewList.length) % viewList.length);
   $('#mNext').onclick = () => openProduct((cur + 1) % viewList.length);
   modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
@@ -1293,10 +1355,10 @@
     if (!state.scale) {
       const count = groups => groups.reduce((n, g) => n + g.indicators.length, 0);
       $('#heroTitle').textContent = 'Pacific Islands Climate Indicator Product Repository';
-      $('#heroText').textContent = 'Every figure and table produced by the CIndRA notebooks, organised by variable and indicator. Choose the scale and indicator you want to explore.';
+      $('#heroText').textContent = 'Every figure and table in the climate indicator repository can be accessed here, organised by variable and indicator. Choose the spatial scale and indicator you want to explore.';
       $('#metaNational').textContent = `${C.sites.length} sites · ${count(C.national)} indicators`;
       $('#metaRegional').textContent = `${(window.CINDRA_EEZ || { features: [] }).features.length} EEZs · ${count(C.regional)} indicators`;
-      $('#metaMatrix').textContent = `${count(C.national) + count(C.regional)} indicators · national & regional`;
+      $('#metaMatrix').textContent = `${count(C.national) + count(C.regional)} key indicators · ${count(C.national)} national · ${count(C.regional)} regional`;
       document.querySelectorAll('#scaleTabs .scale-btn').forEach(b => { b.classList.remove('on'); b.setAttribute('aria-selected', false); });
       return;
     }
@@ -1440,9 +1502,10 @@
     $('#mxRegionNote').style.display = ms === 'national' ? 'none' : '';
     $('#mxSite').value = state.site;
     const cur = C.sites.find(s => s.id === state.site);
-    $('#mxCurrent').innerHTML = ms === 'national'
+    $('#mxCurrent').innerHTML = (ms === 'national'
       ? `Showing <b>National</b> products for <b>${esc(cur ? cur.label : state.site)}</b>`
-      : `Showing <b>Regional</b> products for the <b>Pacific basin</b>`;
+      : `Showing <b>Regional</b> products for the <b>Pacific basin</b>`)
+      + `<br><button type="button" class="mx-sumlink" data-summary>${ICONS.table}Indicator summary: description, data source and period →</button>`;
     const groups = C[ms];
     const domRows = {};
     groups.forEach(g => { domRows[g.domain] = (domRows[g.domain] || 0) + g.indicators.length; });
@@ -1488,12 +1551,98 @@
     curList = { items, ind, nb };
     $('#mTitle').innerHTML = `Tables<span class="sub">${esc(ind.code)} ${esc(ind.name)}</span>`;
     $('#mCount').textContent = '';
-    $('#mPrev').style.visibility = $('#mNext').style.visibility = 'hidden';
+    $('#mPrev').style.visibility = $('#mNext').style.visibility = 'hidden'; $('#mTabs').hidden = true;
     $('#mCap').textContent = 'Choose a table to view it.';
     $('#mActs').innerHTML = `<a class="btn ghost" href="${bookUrl(nb)}" target="_blank" rel="noopener">${ICONS.book}Notebook</a>`;
     $('#mStage').innerHTML = `<div class="tlist">${items.map(x => `<button type="button" class="tbtn" data-csv="${x.url}" data-title="${esc(ind.name + ' — ' + x.t.title)}">${ICONS.table}${esc(x.t.title)}</button>`).join('')}</div>`;
     showModal();
   }
+  // ── Indicator summary of the matrix subset (records.js `summaries`) ──
+  // The period is taken from the years in the indicator's historical tables for the selected site (a year / date
+  // column or a "YYYY–YYYY" range in the labels); the hand-written period is the fallback.
+  const SUM = REC.summaries || {};
+  function tableYears(data) {
+    if (!data || data.length < 2) return null;
+    let lo = Infinity, hi = -Infinity;
+    const add = y => { if (y >= 1850 && y <= 2035) { lo = Math.min(lo, y); hi = Math.max(hi, y); } };
+    const [head, ...rows] = data;
+    head.forEach((h, j) => {
+      if (!/^(year|year_storm|storm[ _]?year|month|date|time|start)$/i.test(String(h).trim())) return;
+      const v = rows.map(r => String(r[j] ?? '').trim()).filter(Boolean);
+      const ys = v.map(x => (x.match(/^(\d{4})(?:$|[-/ T.])/) || [])[1]).filter(Boolean).map(Number);
+      if (ys.length >= 10 && ys.length >= 0.8 * v.length) ys.forEach(add);
+    });
+    const rng = /\b(1[89]\d\d|20\d\d)\s*(?:and|[-–])\s*(1[89]\d\d|20\d\d)\b/g;
+    [...head, ...rows.map(r => r[0])].forEach(c => { for (const m of String(c ?? '').matchAll(rng)) {
+      if (+m[1] % 10 === 0 && +m[2] === +m[1] + 9) continue;  // decade labels (2020–2029), not data years
+      add(+m[1]); add(+m[2]);
+    } });
+    return lo <= hi ? [lo, hi] : null;
+  }
+  function summaryRows() {
+    const ms = state.mScale, site = C.sites.find(s => s.id === state.site);
+    const rows = [];
+    C[ms].forEach(g => g.indicators.forEach(ind => {
+      const s = SUM[ind.code] || {};
+      const avail = MX_KINDS.some(([k]) => mxItems(ind, k, 'hist').length || mxItems(ind, k, 'proj').length)
+        || ind.products.some(p => resolve(p.path, p, state.site, ms));
+      const tables = (ind.tables || []).filter(t => !t.enso).map(t => resolve(t.path, t, state.site, ms)).filter(Boolean);
+      let source = s.source || '—';
+      if (ms === 'national' && site && /GHCN-Daily station/.test(source) && site.tokens.ghcn) source += ` — ${site.station}`;
+      rows.push({ g, ind, s, source, avail, tables,
+        prj: ind.projections ? (s.prj || 'Available') : '—', prjPeriod: ind.projections ? (s.prjPeriod || '—') : '—' });
+    }));
+    return rows;
+  }
+  function openSummary() {
+    cur = -1;
+    const ms = state.mScale, site = C.sites.find(s => s.id === state.site);
+    const where = ms === 'national' ? (site ? site.label : state.site) : 'Pacific basin';
+    $('#mTitle').innerHTML = `Indicator summary<span class="sub">${ms === 'national' ? 'National' : 'Regional'} indicators · ${esc(where)}</span>`;
+    $('#mCount').textContent = '';
+    $('#mPrev').style.visibility = $('#mNext').style.visibility = 'hidden'; $('#mTabs').hidden = true;
+    $('#mCap').textContent = 'Period: years covered by the indicator’s tables for this '
+      + (ms === 'national' ? 'site' : 'domain') + ' when they carry dates; otherwise the nominal period of the data source.';
+    $('#mActs').innerHTML = `<button type="button" class="btn" data-sum-dl>${ICONS.dl}Download CSV</button>`;
+    $('#mStage').innerHTML = '<div class="msg">Loading…</div>';
+    showModal();
+    const rows = summaryRows();
+    Promise.all(rows.map(r => Promise.all(r.tables.map(u => {
+      const c = tableCache.get(u);
+      return c && c.data ? Promise.resolve(tableYears(c.data))
+        : tableText(u).then(t => t.trim() && window.Papa ? tableYears(Papa.parse(t.trim(), { skipEmptyLines: true }).data) : null);
+    })).then(ys => {
+      const v = ys.filter(Boolean);
+      r.years = v.length ? [Math.min(...v.map(y => y[0])), Math.max(...v.map(y => y[1]))] : null;
+    }))).then(() => {
+      lastSummary = rows;
+      let body = '', lastVar = null;
+      rows.forEach(r => {
+        if (r.g.variable !== lastVar) { lastVar = r.g.variable; body += `<tr class="sec"><td colspan="7">${esc(r.g.domain)} · ${esc(r.g.variable)}</td></tr>`; }
+        const per = r.years
+          ? `${r.years[0]}–${r.years[1]}${r.s.period && /\(/.test(r.s.period) && !/^(station|tide-gauge)/i.test(r.s.period) ? `<small>${esc(r.s.period)}</small>` : ''}`
+          : esc(r.s.period || '—');
+        body += `<tr class="${r.avail ? '' : 'na'}"><td class="code">${esc(r.ind.code)}</td><td class="name">${esc(r.ind.name)}</td>
+          <td class="desc">${esc(r.s.desc || '')}${r.s.impacts ? `<p class="imp"><b>Implications:</b> ${esc(r.s.impacts)}</p>` : ''}</td><td class="src">${esc(r.source)}</td><td class="per">${per}</td><td class="prj">${esc(r.prj)}</td><td class="pper">${esc(r.prjPeriod)}</td></tr>`;
+      });
+      $('#mStage').innerHTML = `<div class="tview"><div class="tscroll"><table class="dt isum">
+        <thead><tr><th rowspan="2">Code</th><th rowspan="2">Indicator</th><th rowspan="2">Description</th><th colspan="2" class="grp">Historical</th><th colspan="2" class="grp">Projections</th></tr>
+        <tr><th class="sub first">Data source</th><th class="sub">Period</th><th class="sub first">Data source</th><th class="sub">Period</th></tr></thead>
+        <tbody>${body}</tbody></table></div></div>`;
+    });
+  }
+  let lastSummary = null;
+  $('#mxCurrent').addEventListener('click', e => { if (e.target.closest('[data-summary]')) openSummary(); });
+  $('#mActs').addEventListener('click', e => {
+    if (!e.target.closest('[data-sum-dl]') || !lastSummary) return;
+    const q = v => `"${String(v).replace(/"/g, '""')}"`;
+    const lines = [['Code', 'Variable', 'Indicator', 'Description', 'Implications', 'Historical data source', 'Historical period', 'Projections data source', 'Projections period'].join(',')];
+    lastSummary.forEach(r => lines.push([r.ind.code, r.g.variable, r.ind.name, r.s.desc || '', r.s.impacts || '', r.source,
+      r.years ? `${r.years[0]}–${r.years[1]}` : (r.s.period || ''), r.prj, r.prjPeriod].map(q).join(',')));
+    const where = state.mScale === 'national' ? state.site : 'pacific';
+    download(`CIndRA_indicator_summary_${state.mScale}_${where}.csv`, '﻿' + lines.join('\n'), 'text/csv');
+  });
+
   $('#mStage').addEventListener('click', e => {
     const t = e.target.closest('.tlist .tbtn');
     if (t) { const L = curList; return openTable(t.dataset.csv, t.dataset.title, L && { label: 'All tables', fn: () => openTableList(L.items, L.ind, L.nb) }); }

@@ -1,5 +1,8 @@
 # Regional sea level
 
+```{include} ../../../_background/sea_level.md
+```
+
 Regional sea-level workflows combine Pacific-wide satellite altimetry with every UHSLC tide gauge located inside a Pacific EEZ. They show where absolute sea level has risen fastest, how tide-gauge (relative) trends differ because of vertical land motion, how ENSO redistributes sea level across the basin, and how often tide gauges have recorded minor flooding.
 
 ## Open the analysis

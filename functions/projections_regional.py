@@ -604,11 +604,13 @@ def indicator_report(ds, variable, scenario_info, eez, scenarios, map_scenario, 
                            cfg["diverging"])
     for sc, table in levels.items():
         tables[f"levels_{sc}"] = _titled(table, f"{what} at the global warming levels ({sc.upper()}, multi-model median, {units}), by EEZ")
+        save_table(table, tables_dir, f"{name}_gwl_regions_{sc}")
+        if table.shape[1] < 2:  # a single level (e.g. SSP1-2.6, +1.5 °C only) is already mapped with the other scenarios
+            continue
         figs[f"levels_{sc}"] = plot_eez_panels(table, eez, f"{what} at global warming levels ({sc.upper()}, multi-model median)",
                                                f"{'' if absolute else 'Δ '}{cfg['label']} [{units}]", cfg["cmap"], cfg["diverging"],
                                                limits=limits)
         save_figure(figs[f"levels_{sc}"], fig_dir, f"{name}_gwl_eez_{sc}")
-        save_table(table, tables_dir, f"{name}_gwl_regions_{sc}")
     if f"levels_{map_scenario}" in figs:  # figure glued at the top of the notebook
         figs["levels"] = figs[f"levels_{map_scenario}"]
 

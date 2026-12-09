@@ -1,0 +1,28 @@
+Metric,Value
+Total number of tracks,725.0
+Tropical Storms per year,9.415584415584416
+Standard deviation of storms per year,4.182060168847529
+Maximum number of storms in a year 1968,18.0
+Minimum number of storms in a year 2022,1.0
+Major Hurricanes (Category 3+) per year,0.8831168831168831
+Standard deviation of major hurricanes per year,0.9938079899999066
+Maximum number of major hurricanes in a year 2015,5.0
+Minimum number of major hurricanes in a year 1953,1.0
+ ,
+EL NIÑO,
+Total number of storm per year,10.608695652173912
+Standard deviation of storms per year,2.9301896426946517
+Major Hurricanes (Category 3+) per year,1.565217391304348
+Standard deviation of severe storms per year,1.0222439527636922
+ ,
+LA NIÑA,
+Total number of storm per year,7.2727272727272725
+Standard deviation of storms per year,4.730767938639159
+Major Hurricanes (Category 3+) per year,0.18181818181818182
+Standard deviation of severe storms per year,0.4714045207910317
+ ,
+NEUTRAL,
+Total number of storm per year,10.064516129032258
+Standard deviation of storms per year,4.055545656544937
+Major Hurricanes (Category 3+) per year,0.9032258064516129
+Standard deviation of severe storms per year,0.9682458365518543

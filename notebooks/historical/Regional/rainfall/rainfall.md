@@ -1,6 +1,9 @@
 # Regional rainfall
 
-Pacific rainfall varies strongly over space and time because of the Intertropical and South Pacific Convergence Zones, monsoons, tropical cyclones and ENSO. The regional analysis compares station-based rainfall indicators while retaining the local records needed to understand these contrasts.
+```{include} ../../../_background/rainfall.md
+```
+
+The regional analysis compares station-based rainfall indicators while retaining the local records needed to understand these contrasts.
 
 Run the [regional setup](../00_regional_setup.ipynb) first to prepare the station dictionary and analysis metadata.
 

@@ -1,5 +1,8 @@
 # Sea level
 
+```{include} ../../../_background/sea_level.md
+```
+
 Projected sea-level rise across the Pacific from the IPCC AR6 sea-level projections (Garner et al., 2021, medium confidence): gridded maps **without vertical land motion** (`ar6-regional_novlm-confidence`, absolute sea level comparable with satellite altimetry) and tide-gauge projections **with vertical land motion** (`ar6-regional-confidence`, relative sea level).
 
 <div class="dashboard-grid">

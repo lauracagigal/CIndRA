@@ -1,5 +1,8 @@
 # Sea level
 
+```{include} ../../../_background/sea_level.md
+```
+
 Projected **relative** sea-level rise and minor (high-tide) flooding at the national UHSLC tide gauge, from the IPCC AR6 sea-level projections **with vertical land motion** — the projections used by the [NASA Pacific Flooding Analysis Tool](https://sealevel.nasa.gov/flooding-analysis-tool-pacific-islands/sea-level-rise). The tide gauge is the one configured in the [historical sea-level setup](../../../historical/National/sea_level/00_sea_level_setup.ipynb) (`data/sites/sea_level/<site_key>.json`).
 
 <div class="dashboard-grid">

@@ -1,5 +1,8 @@
 # Regional air temperature
 
+```{include} ../../../_background/air_temperature.md
+```
+
 Air temperature is one of the clearest indicators of a changing climate. The regional workflow places individual station records in a Pacific-wide context, allowing users to compare warming, heat and cool extremes among islands with different climates and observational histories.
 
 Run the [regional setup](../00_regional_setup.ipynb) first to construct the multi-station dataset.

@@ -1,5 +1,8 @@
 # Ocean biogeochemistry
 
+```{include} ../../../_background/biochemistry.md
+```
+
 Projected changes in the surface ocean carbonate system and salinity near the selected site. Ocean acidification lowers pH and the aragonite saturation state, reducing the ability of corals and other calcifying organisms to build their skeletons and shells.
 
 ## Notebooks in this section

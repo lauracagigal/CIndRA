@@ -9,6 +9,7 @@
 //   {eez}      EEZ slug of the selected national site
 //   {natfig}   per-site subfolder of {FIG} for TC / SST / biochemistry products ('' = {FIG} itself)
 //   {sealevel} per-site tag of the national sea-level outputs (<country>_uhslc<id>_lat.._lon..)
+//   {prjsite}  per-site tag of the national projection outputs (= {station} when the site has a GHCN station)
 // An indicator may carry `projections: { notebook, products, tables }` (national and regional scales);
 // these are attached by indicator code at the end of this file.
 // A product with `mx: false` is listed in the National/Regional views but hidden in the Matrix tab;
@@ -34,16 +35,26 @@ window.CINDRA = {
   sites: [
     {
       id: 'palau', label: 'Palau', station: 'Koror (GSN 91408)', eezName: 'Palau', lat: 7.337, lon: 134.477,
-      tokens: { station: 'palau_psw00040309_lat7p337_lon134p477', ghcn: 'PSW00040309', eez: 'palau', ocean: 'palau', natfig: '', sealevel: 'palau_uhslc007_lat7p329_lon134p450' },
+      tokens: { station: 'palau_psw00040309_lat7p337_lon134p477', ghcn: 'PSW00040309', eez: 'palau', ocean: 'palau', natfig: '', sealevel: 'palau_uhslc007_lat7p329_lon134p450', prjsite: 'palau_psw00040309_lat7p337_lon134p477' },
     },
     {
       id: 'marshall', label: 'Marshall Islands', station: 'Majuro (GSN 91376)', eezName: 'Marshall Islands', lat: 7.065, lon: 171.272,
-      tokens: { station: 'marshall_islands_rmw00040710_lat7p065_lon171p272', ghcn: 'RMW00040710', eez: 'marshall_islands', natfig: 'marshall_islands_rmw00040710_lat7p065_lon171p272/', sealevel: 'marshall_islands_uhslc005_lat7p108_lon171p372' },
+      tokens: { station: 'marshall_islands_rmw00040710_lat7p065_lon171p272', ghcn: 'RMW00040710', eez: 'marshall_islands', natfig: 'marshall_islands_rmw00040710_lat7p065_lon171p272/', sealevel: 'marshall_islands_uhslc005_lat7p108_lon171p372', prjsite: 'marshall_islands_rmw00040710_lat7p065_lon171p272' },
+    },
+    {
+      // No GHCN station in independent Samoa: atmosphere products (rainfall, air temperature) are not available.
+      id: 'samoa', label: 'Samoa', station: 'Apia (no GHCN station)', eezName: 'Samoa', lat: -13.83, lon: 188.24,
+      tokens: { eez: 'samoa', natfig: 'samoa_apia_latm13p830_lonm171p760/', sealevel: 'samoa_uhslc401_latm13p820_lon188p243', prjsite: 'samoa_apia_latm13p830_lonm171p760' },
+    },
+    {
+      // Ocean products use the combined 'Northern Mariana Islands and Guam' EEZ (the only Guam polygon in Pacific_EEZs).
+      id: 'guam', label: 'Guam', station: 'Guam International Airport (GSN 91212)', eezName: 'Northern Mariana Islands and Guam', lat: 13.4333, lon: 144.8,
+      tokens: { station: 'guam_united_states_gqw00041406_lat13p433_lon144p800', ghcn: 'GQW00041406', eez: 'northern_mariana_islands_and_guam', natfig: 'guam_united_states_gqw00041406_lat13p433_lon144p800/', sealevel: 'guam_uhslc053_lat13p433_lon144p650', prjsite: 'guam_united_states_gqw00041406_lat13p433_lon144p800' },
     },
   ],
 
   national: [
-    co2Group('N0.1', false),  // national matrix: Mauna Loa series only, as in the report
+    co2Group('N0.1'),
     // ─────────────────────────── ATMOSPHERE ───────────────────────────
     {
       domain: 'Atmosphere', variable: 'Air Temperature', icon: 'thermo',
@@ -185,15 +196,15 @@ window.CINDRA = {
           code: 'N3.1', name: 'All tropical cyclones',
           notebook: 'notebooks/historical/National/tropical_cyclones/a_tropical_cyclones',
           products: [
-            { kind: 'map', title: 'Historical TC tracks', path: '{FIG}/{natfig}F8_TCs_Historical.png', sites: ['palau', 'marshall'],
+            { kind: 'map', title: 'Historical TC tracks', path: '{FIG}/{natfig}F8_TCs_Historical.png', sites: ['palau', 'marshall', 'samoa', 'guam'],
               caption: 'Tropical cyclone tracks in the vicinity of the site since 1950, coloured by Saffir–Simpson category. Grey: no wind information.' },
-            { kind: 'plot', title: 'Annual counts by category', path: '{FIG}/{natfig}F8_TCs_Historical_bars_category.png', sites: ['palau', 'marshall'],
+            { kind: 'plot', title: 'Annual counts by category', path: '{FIG}/{natfig}F8_TCs_Historical_bars_category.png', sites: ['palau', 'marshall', 'samoa', 'guam'],
               caption: 'Annual storm count by category with linear trend.' },
-            { kind: 'map', title: 'El Niño years', path: '{FIG}/{natfig}F9_TCs_El Niño.png', sites: ['palau', 'marshall'], enso: true,
+            { kind: 'map', title: 'El Niño years', path: '{FIG}/{natfig}F9_TCs_El Niño.png', sites: ['palau', 'marshall', 'samoa', 'guam'], enso: true,
               caption: 'Historical TC tracks during El Niño years.' },
-            { kind: 'map', title: 'La Niña years', path: '{FIG}/{natfig}F9_TCs_La Niña.png', sites: ['palau', 'marshall'], enso: true,
+            { kind: 'map', title: 'La Niña years', path: '{FIG}/{natfig}F9_TCs_La Niña.png', sites: ['palau', 'marshall', 'samoa', 'guam'], enso: true,
               caption: 'Historical TC tracks during La Niña years.' },
-            { kind: 'map', title: 'Neutral years', path: '{FIG}/{natfig}F9_TCs_Neutral.png', sites: ['palau', 'marshall'], enso: true,
+            { kind: 'map', title: 'Neutral years', path: '{FIG}/{natfig}F9_TCs_Neutral.png', sites: ['palau', 'marshall', 'samoa', 'guam'], enso: true,
               caption: 'Historical TC tracks during ENSO-neutral years.' },
           ],
         },
@@ -201,19 +212,19 @@ window.CINDRA = {
           code: 'N3.2', name: 'Severe tropical cyclones',
           notebook: 'notebooks/historical/National/tropical_cyclones/b_severe_tropical_cyclones',
           products: [
-            { kind: 'map', title: 'Severe TC tracks', path: '{FIG}/{natfig}F8_TCs_Historical_Severe.png', sites: ['palau', 'marshall'],
+            { kind: 'map', title: 'Severe TC tracks', path: '{FIG}/{natfig}F8_TCs_Historical_Severe.png', sites: ['palau', 'marshall', 'samoa', 'guam'],
               caption: 'Severe tropical cyclones (Category 3 or greater, winds above 96 kt) in the vicinity of the site since 1950.' },
-            { kind: 'plot', title: 'Severe TCs by category', path: '{FIG}/{natfig}F8_TCs_Historical_bars_category_severe.png', sites: ['palau', 'marshall'],
+            { kind: 'plot', title: 'Severe TCs by category', path: '{FIG}/{natfig}F8_TCs_Historical_bars_category_severe.png', sites: ['palau', 'marshall', 'samoa', 'guam'],
               caption: 'Annual count of severe TCs by category.' },
-            { kind: 'plot', mx: false, title: 'Severe TCs through time', path: '{FIG}/{natfig}F8_TCs_Historical_Severe_cat_time.png', sites: ['palau', 'marshall'],
+            { kind: 'plot', mx: false, title: 'Severe TCs through time', path: '{FIG}/{natfig}F8_TCs_Historical_Severe_cat_time.png', sites: ['palau', 'marshall', 'samoa', 'guam'],
               caption: 'Annual severe storm count and trend.' },
-            { kind: 'plot', title: 'Severe TCs & ENSO trend', path: '{FIG}/{natfig}F9_TCs_severe_bars_trend.png', sites: ['palau', 'marshall'], enso: true,
+            { kind: 'plot', title: 'Severe TCs & ENSO trend', path: '{FIG}/{natfig}F9_TCs_severe_bars_trend.png', sites: ['palau', 'marshall', 'samoa', 'guam'], enso: true,
               caption: 'Severe TC counts coloured by ENSO phase (ONI index).' },
-            { kind: 'map', title: 'Severe – El Niño', path: '{FIG}/{natfig}F9_TCs_El Niño_SEVERE.png', sites: ['palau', 'marshall'], enso: true,
+            { kind: 'map', title: 'Severe – El Niño', path: '{FIG}/{natfig}F9_TCs_El Niño_SEVERE.png', sites: ['palau', 'marshall', 'samoa', 'guam'], enso: true,
               caption: 'Severe TC tracks during El Niño years.' },
-            { kind: 'map', title: 'Severe – La Niña', path: '{FIG}/{natfig}F9_TCs_La Niña_SEVERE.png', sites: ['palau', 'marshall'], enso: true,
+            { kind: 'map', title: 'Severe – La Niña', path: '{FIG}/{natfig}F9_TCs_La Niña_SEVERE.png', sites: ['palau', 'marshall', 'samoa', 'guam'], enso: true,
               caption: 'Severe TC tracks during La Niña years.' },
-            { kind: 'map', title: 'Severe – Neutral', path: '{FIG}/{natfig}F9_TCs_Neutral_SEVERE.png', sites: ['palau', 'marshall'], enso: true,
+            { kind: 'map', title: 'Severe – Neutral', path: '{FIG}/{natfig}F9_TCs_Neutral_SEVERE.png', sites: ['palau', 'marshall', 'samoa', 'guam'], enso: true,
               caption: 'Severe TC tracks during ENSO-neutral years.' },
           ],
         },
@@ -301,7 +312,7 @@ window.CINDRA = {
               caption: 'Linear SST trend (°C per decade) inside the EEZ.' },
             { kind: 'plot', title: 'Trends & anomalies', path: '{FIG}/{natfig}SST_trends_anomalies_{eez}.png',
               caption: 'EEZ-averaged SST anomalies and linear trend.' },
-            { kind: 'plot', title: 'Point time series', path: '{FIG}/{natfig}SST_timeseries_{eez}.png',
+            { kind: 'plot', mx: false, title: 'Point time series', path: '{FIG}/{natfig}SST_timeseries_{eez}.png',
               caption: 'SST time series at the selected point.' },
             { kind: 'map', title: 'SST by ENSO phase', path: '{FIG}/{natfig}SST_ENSO_{eez}.png', enso: true,
               caption: 'SST anomalies under La Niña, Neutral and El Niño conditions.' },
@@ -311,11 +322,11 @@ window.CINDRA = {
           code: 'N5.2', name: 'Degree heating weeks',
           notebook: 'notebooks/historical/National/sea_surface_temperature/b_DHW',
           products: [
-            { kind: 'plot', title: 'DHW full period', path: '{FIG}/F13_DHW.png', sites: ['palau'],
+            { kind: 'plot', title: 'DHW full period', path: '{FIG}/{natfig}F13_DHW.png', sites: ['palau', 'samoa', 'guam'],
               caption: 'Degree Heating Weeks (NOAA Coral Reef Watch) over the full period.' },
-            { kind: 'plot', title: 'Days per bleaching alert level', path: '{FIG}/F13_DHW_days_year_level.png', sites: ['palau'],
+            { kind: 'plot', title: 'Days per bleaching alert level', path: '{FIG}/{natfig}F13_DHW_days_year_level.png', sites: ['palau', 'samoa', 'guam'],
               caption: 'Annual number of days at each bleaching alert level.' },
-            { kind: 'plot', title: 'DHW by ENSO phase', path: '{FIG}/F13_DHW_oni_cat.png', sites: ['palau'], enso: true,
+            { kind: 'plot', title: 'DHW by ENSO phase', path: '{FIG}/{natfig}F13_DHW_oni_cat.png', sites: ['palau', 'samoa', 'guam'], enso: true,
               caption: 'Degree Heating Weeks by ENSO phase (ONI index).' },
           ],
         },
@@ -323,17 +334,17 @@ window.CINDRA = {
           code: 'N5.3', name: 'Marine heatwaves',
           notebook: 'notebooks/historical/National/sea_surface_temperature/c_MHW',
           products: [
-            { kind: 'map', title: 'EEZ mask', path: '{MHW}/F_MHW_EEZ_mask.png', sites: ['palau'],
+            { kind: 'map', title: 'EEZ mask', path: '{MHW}/{natfig}F_MHW_EEZ_mask.png', sites: ['palau', 'samoa', 'guam'],
               caption: 'Grid cells used for the EEZ-wide marine heatwave analysis.' },
-            { kind: 'plot', title: 'EEZ MHWs – full period', path: '{MHW}/F_MHW_EEZ_full_period.png', sites: ['palau'],
+            { kind: 'plot', title: 'EEZ MHWs – full period', path: '{MHW}/{natfig}F_MHW_EEZ_full_period.png', sites: ['palau', 'samoa', 'guam'],
               caption: 'EEZ-average marine heatwaves detected with the Hobday et al. (2016) method.' },
-            { kind: 'plot', title: 'EEZ MHWs – last 10 years', path: '{MHW}/F_MHW_EEZ_last_10_years.png', sites: ['palau'],
+            { kind: 'plot', title: 'EEZ MHWs – last 10 years', path: '{MHW}/{natfig}F_MHW_EEZ_last_10_years.png', sites: ['palau', 'samoa', 'guam'],
               caption: 'EEZ-average marine heatwaves over the last 10 years.' },
-            { kind: 'plot', title: 'EEZ annual indicators', path: '{MHW}/F_MHW_EEZ_annual_indicators.png', sites: ['palau'],
+            { kind: 'plot', title: 'EEZ annual indicators', path: '{MHW}/{natfig}F_MHW_EEZ_annual_indicators.png', sites: ['palau', 'samoa', 'guam'],
               caption: 'Annual MHW frequency, duration, intensity and trends for the EEZ average.' },
-            { kind: 'plot', title: 'Selected point', path: '{MHW}/F_MHW_selected_point_full_period.png', sites: ['palau'],
+            { kind: 'plot', title: 'Selected point', path: '{MHW}/{natfig}F_MHW_selected_point_full_period.png', sites: ['palau', 'samoa', 'guam'],
               caption: 'Marine heatwaves at the user-selected point.' },
-            { kind: 'plot', title: 'EEZ vs point', path: '{MHW}/F_MHW_EEZ_vs_point.png', sites: ['palau'],
+            { kind: 'plot', title: 'EEZ vs point', path: '{MHW}/{natfig}F_MHW_EEZ_vs_point.png', sites: ['palau', 'samoa', 'guam'],
               caption: 'Comparison between EEZ-average and single-point MHW statistics.' },
           ],
         },
@@ -510,7 +521,7 @@ window.CINDRA = {
           code: 'R3.2', name: 'Frequency, intensity & energy',
           notebook: 'notebooks/historical/Regional/tropical_cyclones/regional_indicators',
           products: [
-            { kind: 'plot', title: 'Annual storm counts', path: '{OUT}/regional_pacific/TC_regional_annual_counts_pacific.png',
+            { kind: 'plot', mx: false, title: 'Annual storm counts', path: '{OUT}/regional_pacific/TC_regional_annual_counts_pacific.png',
               caption: 'Annual number of tropical cyclones per subregion with trends.' },
             { kind: 'plot', title: 'Intensity composition', path: '{OUT}/regional_pacific/TC_regional_intensity_composition_pacific.png',
               caption: 'Annual storm counts stacked by intensity category.' },
@@ -624,7 +635,7 @@ window.CINDRA = {
 };
 
 // Atmospheric CO2 (NOAA Mauna Loa + CMIP6 SSP pathways): one global record, shown at both scales.
-function co2Group(code, mxGrowth = true) {
+function co2Group(code) {
   const nb = 'notebooks/historical/Regional/greenhouse_gases/co2_mauna_loa';
   return {
     domain: 'Atmosphere', variable: 'Greenhouse Gases', icon: 'globe',
@@ -634,7 +645,7 @@ function co2Group(code, mxGrowth = true) {
       products: [
         { kind: 'plot', title: 'Monthly CO₂ at Mauna Loa', path: '{OUT}/global/GHG_co2_mauna_loa_monthly.png',
           caption: 'Monthly mean CO₂ at NOAA’s Mauna Loa Observatory (red) and the series with the seasonal cycle removed (black).' },
-        { kind: 'plot', mx: mxGrowth, title: 'Annual growth rate', path: '{OUT}/global/GHG_co2_mauna_loa_growth_rate.png',
+        { kind: 'plot', mx: false, title: 'Annual growth rate', path: '{OUT}/global/GHG_co2_mauna_loa_growth_rate.png',
           caption: 'Annual increase of CO₂ at Mauna Loa (bars) and decadal means (red lines).' },
       ],
       tables: [
@@ -661,17 +672,17 @@ function bioNational(code, name, nb, prefix, label) {
     code, name,
     notebook: 'notebooks/historical/National/biochemistry/' + nb,
     products: [
-      { kind: 'map', title: 'Mean', path: `{FIG}/{natfig}${prefix}_mean_map.png`, sites: ['palau', 'marshall'],
+      { kind: 'map', title: 'Mean', path: `{FIG}/{natfig}${prefix}_mean_map.png`, sites: ['palau', 'marshall', 'samoa', 'guam'],
         caption: `Long-term mean ${label} in the vicinity of the site.` },
-      { kind: 'map', title: 'Change', path: `{FIG}/{natfig}${prefix}_mean_map_trend.png`, sites: ['palau', 'marshall'],
+      { kind: 'map', title: 'Change', path: `{FIG}/{natfig}${prefix}_mean_map_trend.png`, sites: ['palau', 'marshall', 'samoa', 'guam'],
         caption: `Linear trend in ${label}.` },
-      { kind: 'interactive', title: 'Area-average time series', path: `{FIG}/{natfig}${prefix}_mean_trend.html`, sites: ['palau', 'marshall'],
+      { kind: 'interactive', title: 'Area-average time series', path: `{FIG}/{natfig}${prefix}_mean_trend.html`, sites: ['palau', 'marshall', 'samoa', 'guam'],
         caption: `Area-averaged ${label} time series with linear trend.` },
-      { kind: 'map', title: 'ENSO composites', path: `{FIG}/{natfig}${prefix}_ENSO.png`, sites: ['palau', 'marshall'], enso: true,
+      { kind: 'map', title: 'ENSO composites', path: `{FIG}/{natfig}${prefix}_ENSO.png`, sites: ['palau', 'marshall', 'samoa', 'guam'], enso: true,
         caption: `Mean ${label} under La Niña, Neutral and El Niño conditions.` },
     ],
     tables: [
-      { title: 'Summary table', path: `{FIG}/{natfig}${prefix}_summary_table.csv`, sites: ['palau', 'marshall'] },
+      { title: 'Summary table', path: `{FIG}/{natfig}${prefix}_summary_table.csv`, sites: ['palau', 'marshall', 'samoa', 'guam'] },
     ],
   };
 }
@@ -703,14 +714,15 @@ function bioRegional(code, name, nb, v, label) {
 
 // ─────────────────────── NATIONAL PROJECTIONS & EXTRA TABLES ───────────────────────
 // Projection figures and tables are written by notebooks/projections/National to
-// outputs/figures/<station>/PRJ_<name>_<station>.png and outputs/tables/<station>/PRJ_<name>_<station>.csv.
+// outputs/figures/<prjsite>/PRJ_<name>_<prjsite>.png and outputs/tables/<prjsite>/PRJ_<name>_<prjsite>.csv
+// ({prjsite} = output tag of the site's projection runs; equal to {station} for sites with a GHCN station).
 
 function prj(nb, products, tables = []) {
   return {
     notebook: 'notebooks/projections/National/' + nb,
-    products: products.map(([kind, title, name, caption]) => ({ kind, title, path: `{OUT}/{station}/PRJ_${name}_{station}.png`, caption })),
+    products: products.map(([kind, title, name, caption]) => ({ kind, title, path: `{OUT}/{prjsite}/PRJ_${name}_{prjsite}.png`, caption })),
     tables: [
-      ...tables.map(([title, name]) => ({ title, path: `{TAB}/{station}/PRJ_${name}_{station}.csv` })),
+      ...tables.map(([title, name]) => ({ title, path: `{TAB}/{prjsite}/PRJ_${name}_{prjsite}.csv` })),
       { title: 'Warming-level years (IPCC AR6)', path: '{TAB}/global/PRJ_warming_level_crossing_years_ipcc.csv' },
     ],
   };
@@ -725,19 +737,19 @@ const GWL = 'at the year each scenario first reaches +1.5, +2.0, +2.5 and +3.0 �
 
   // Historical tables exported next to their figures
   addTables('N3.1', [
-    { title: 'Key metrics – site', path: '{FIG}/{natfig}T_TCs_key_metrics_site.csv', sites: ['palau', 'marshall'] },
-    { title: 'Key metrics – basin', path: '{FIG}/{natfig}T_TCs_key_metrics_basin.csv', sites: ['palau', 'marshall'] },
+    { title: 'Key metrics – site', path: '{FIG}/{natfig}T_TCs_key_metrics_site.csv', sites: ['palau', 'marshall', 'samoa', 'guam'] },
+    { title: 'Key metrics – basin', path: '{FIG}/{natfig}T_TCs_key_metrics_basin.csv', sites: ['palau', 'marshall', 'samoa', 'guam'] },
   ]);
   addTables('N3.2', [
-    { title: 'Summary table – severe TCs', path: '{FIG}/{natfig}T_TCs_severe_summary.csv', sites: ['palau', 'marshall'] },
+    { title: 'Summary table – severe TCs', path: '{FIG}/{natfig}T_TCs_severe_summary.csv', sites: ['palau', 'marshall', 'samoa', 'guam'] },
   ]);
   addTables('N5.1', [{ title: 'Summary table', path: '{FIG}/{natfig}T_SST_summary_{eez}.csv' }]);
-  addTables('N5.2', [{ title: 'Days per bleaching alert level', path: '{FIG}/F13_DHW_days_per_alert_level.csv', sites: ['palau'] }]);
+  addTables('N5.2', [{ title: 'Days per bleaching alert level', path: '{FIG}/{natfig}F13_DHW_days_per_alert_level.csv', sites: ['palau', 'samoa', 'guam'] }]);
   addTables('N5.3', [
     ['EEZ events', 'T_MHW_EEZ_events'], ['EEZ trends', 'T_MHW_EEZ_trends'],
     ['Top 10 – intensity', 'T_MHW_EEZ_top10_intensity'], ['Top 10 – duration', 'T_MHW_EEZ_top10_duration'],
     ['Point events', 'T_MHW_point_events'], ['EEZ vs point trends', 'T_MHW_EEZ_vs_point_trends'],
-  ].map(([title, name]) => ({ title, path: `{MHW}/${name}.csv`, sites: ['palau'] })));
+  ].map(([title, name]) => ({ title, path: `{MHW}/{natfig}${name}.csv`, sites: ['palau', 'samoa', 'guam'] })));
 
   const P = {
     'N1.1': prj('air_temperature/a_mean_temperature', [
@@ -867,7 +879,8 @@ function prjRegionalIndicator(v, label, scenarios = PRJ_SSPS, absolute = false) 
     products: [
       { kind: 'map', title: `${label} – trend by EEZ`, path: RFIG(`${v}_trend_eez`),
         caption: `Linear trend over 2015–2100 of the multi-model median ${absolute ? '' : 'change in '}${label.toLowerCase()} in each EEZ, one panel per scenario.` },
-      ...scenarios.map(sc => ({ kind: 'map', title: `${label} – warming levels by EEZ, ${sspLabel(sc)}`, path: RFIG(`${v}_gwl_eez_${sc}`),
+      // SSP1-2.6 reaches only +1.5 °C: that single map is already a panel of the other scenarios' figures.
+      ...scenarios.filter(sc => sc !== 'ssp126').map(sc => ({ kind: 'map', title: `${label} – warming levels by EEZ, ${sspLabel(sc)}`, path: RFIG(`${v}_gwl_eez_${sc}`),
         caption: `${what} in each EEZ in the year ${sspLabel(sc)} reaches each global warming level (multi-model median); same colour scale for every scenario.` })),
       ...PRJ_ALL_EEZ.map(([region, slug]) => ({ kind: 'plot', title: `${label} – ${region}`, path: RFIG(`${v}_gwl_${slug}`),
         caption: `${what} averaged over all the Pacific EEZs at each global warming level; boxes show the spread across models.` })),

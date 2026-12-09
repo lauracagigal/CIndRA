@@ -13,8 +13,6 @@ Literature values used directly in the projection notebooks:
 
 - Tropical-cyclone poleward shift (+1.13° of genesis latitude) used to shift historical tracks in the national tropical-cyclone projections: Li, Z. & Zhou, W. (2024). Poleward migration of tropical cyclones over the western North Pacific in the CMIP6-HighResMIP models constrained by observations. *npj Climate and Atmospheric Science* 7, 161. [doi:10.1038/s41612-024-00704-3](https://doi.org/10.1038/s41612-024-00704-3).
 
-See `assistant/skills/data-sources/SKILL.md` in the repository for URLs, units, cache conventions and attribution guidance.
-
 ## Data completeness and quality criteria
 
 Rainfall and air-temperature station data are filtered once during the National or Regional setup workflow, before the cleaned records are cached and used by downstream indicator notebooks. The default `completeness_threshold` is **0.75** and is applied at two levels by `filter_by_time_completeness(...)` in `functions/data_downloaders.py`:
@@ -37,5 +35,3 @@ Completeness is evaluated separately from observational quality control. Missing
 - **Tropical cyclones:** named-storm, cyclone-strength and major/severe thresholds are at least 34, 64 and 96 kt, respectively. Analyses should state how missing wind observations and an incomplete final season are handled.
 - **Trend reporting:** report the data source, station or site, analysis window, units, trend rate, p-value when available, reference period and whether the input was raw or completeness-filtered. Statistical significance does not by itself establish physical attribution.
 - **Comparability:** station observations and gridded or satellite products provide different representations of climate. Reanalysis and satellite products supply spatial context but should not be described as interchangeable with in-situ station records.
-
-The operational definitions and current defaults are documented in `assistant/CIndRA_role.md`, `assistant/skills/site-setup/SKILL.md`, `assistant/skills/regional-setup/SKILL.md` and the indicator-specific skills under `assistant/skills/`.

@@ -1,5 +1,8 @@
 # Air temperature
 
+```{include} ../../../_background/air_temperature.md
+```
+
 Projected change in mean, minimum and maximum temperature, warm days and cold nights in each Pacific EEZ and over all the EEZs together (CSIRO CMIP6 ensemble).
 
 <div class="dashboard-grid">

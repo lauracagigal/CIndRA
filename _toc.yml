@@ -135,10 +135,6 @@ parts:
               - file: notebooks/projections/Regional/sea_level/station_projections
               - file: notebooks/projections/Regional/sea_level/regional_maps_with_stations
 
-  - caption: CINDRA ASSISTANT
-    chapters:
-      - file: assistant
-
   - caption: REFERENCES
     chapters:
       - file: references

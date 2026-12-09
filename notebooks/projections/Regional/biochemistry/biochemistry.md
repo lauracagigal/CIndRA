@@ -1,5 +1,8 @@
 # Ocean biogeochemistry
 
+```{include} ../../../_background/biochemistry.md
+```
+
 Projected surface pH (IPCC Atlas CMIP6 members and Jiang et al., 2023), aragonite saturation state and sea surface salinity (Jiang et al., 2023) mapped over the whole Pacific and analysed in four ocean regions.
 
 <div class="dashboard-grid">

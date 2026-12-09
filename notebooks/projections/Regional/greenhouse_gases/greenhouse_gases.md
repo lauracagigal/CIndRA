@@ -1,5 +1,8 @@
 # Greenhouse gases
 
+```{include} ../../../_background/greenhouse_gases.md
+```
+
 Projected atmospheric CO₂ concentration under the Shared Socioeconomic Pathways (CMIP6 concentration pathways, Meinshausen et al., 2020), with the observed record at Mauna Loa.
 
 <div class="dashboard-grid">

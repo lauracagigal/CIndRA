@@ -1145,6 +1145,8 @@ def Extract_Circle(xds_TCs, p_lon, p_lat, r, d_vns, fillwinds = False):
         ix_nonan = ~np.isnan(lonlat_s).any(axis=1)
         lonlat_s = lonlat_s[ix_nonan]
 
+        # a translation speed needs at least two valid track points
+        if lonlat_s.shape[0] < 2: continue
 
         # calculate geodesic distance (degree)
         geo_dist = []

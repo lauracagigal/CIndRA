@@ -1,5 +1,8 @@
 # Regional sea-surface temperature
 
+```{include} ../../../_background/sea_surface_temperature.md
+```
+
 The regional SST workflow places ocean-temperature variability and change in a Pacific-wide context. It displays the gridded NOAA OISST product across the tropical and subtropical Pacific with every EEZ boundary superimposed.
 
 ## Open the analysis

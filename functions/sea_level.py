@@ -123,6 +123,7 @@ def get_CMEMS_data(
     maxlat=15,
     start_date_str="1993-01-01T00:00:00",
     end_date_str="2025-04-30T23:59:59",
+    output_filename=None,
 ):
     """Download (or reuse) daily CMEMS L4 SLA/ADT for a box and return its path.
 
@@ -130,7 +131,8 @@ def get_CMEMS_data(
     """
     import copernicusmarine
 
-    output_filename = f"cmems_L4_SSH_0.125deg_{start_date_str[0:4]}_{end_date_str[0:4]}.nc"
+    if output_filename is None:
+        output_filename = f"cmems_L4_SSH_0.125deg_{start_date_str[0:4]}_{end_date_str[0:4]}.nc"
     output_path = Path(data_dir) / output_filename
     if output_path.exists():
         print(f"Using cached CMEMS file: {output_path}")
@@ -368,6 +370,7 @@ def prepare_site_data(site_config, repo_root):
             maxlat=bounds[3],
             start_date_str=cfg.get("cmems_start_datetime", "1993-01-01T00:00:00"),
             end_date_str=cfg.get("cmems_end_datetime", "2025-04-30T23:59:59"),
+            output_filename=cfg.get("cmems_output_filename"),
         )
     cfg["cmems_file"] = str(Path(cmems_path).resolve().relative_to(repo_root.resolve()))
     return cfg, selection["options_df"]

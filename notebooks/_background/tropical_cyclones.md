@@ -1,0 +1,1 @@
+Tropical cyclones produce damaging winds, waves, storm surge and intense rainfall. Their impacts can extend far beyond the track centre, and their climatology differs substantially across the Pacific.

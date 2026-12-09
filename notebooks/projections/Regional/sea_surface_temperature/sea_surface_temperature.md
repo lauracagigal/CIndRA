@@ -1,5 +1,8 @@
 # Sea-surface temperature
 
+```{include} ../../../_background/sea_surface_temperature.md
+```
+
 Projected sea surface temperature (CSIRO CMIP6 ensemble) and marine heatwave days (Holbrook et al.) in each Pacific EEZ and over all the EEZs together.
 
 <div class="dashboard-grid">

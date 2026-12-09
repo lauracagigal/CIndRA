@@ -1,0 +1,1 @@
+Rainfall availability and extremes influence water security, agriculture, ecosystems and flood risk across Pacific islands. Pacific rainfall varies strongly over space and time because of the Intertropical and South Pacific Convergence Zones, monsoons, tropical cyclones and ENSO.
