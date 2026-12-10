@@ -588,3 +588,15 @@ window.CINDRA_RECORDS = {
   Object.assign(S['R6.6'], { impacts: I.arag });
   Object.assign(S['R6.7'], { impacts: I.sal });
 })();
+
+// Variable introductions for the "Indicator summary" table: one short paragraph per variable (the group header row),
+// taken from the shared background text of the Jupyter Book (notebooks/_background/*.md). Keep the two in step.
+window.CINDRA_RECORDS.variables = {
+  'Greenhouse Gases': 'The concentration of carbon dioxide (CO₂) in the atmosphere is the benchmark indicator of human-driven climate change: rising greenhouse gases drive the changes in temperature, rainfall, sea level and ocean chemistry described by the other indicators.',
+  'Air Temperature': 'Surface air temperature is a primary measure of climate change. It is influenced by solar radiation, greenhouse gases and land-use change, and it affects human health, agriculture and energy demand for cooling. Because of the moderating influence of the ocean, many Pacific Island sites have a small annual temperature range (about 1 °C), so even modest warming increases heat stress and cooling needs, especially when humidity is high.',
+  'Rainfall': 'Rainfall availability and extremes influence water security, agriculture, ecosystems and flood risk across Pacific islands. Pacific rainfall varies strongly over space and time because of the Intertropical and South Pacific Convergence Zones, monsoons, tropical cyclones and ENSO.',
+  'Tropical Cyclones': 'Tropical cyclones produce damaging winds, waves, storm surge and intense rainfall. Their impacts can extend far beyond the track centre, and their climatology differs substantially across the Pacific.',
+  'Sea Level': 'Rising sea level increases coastal flooding when combined with tides and waves, drives shoreline erosion and causes saltwater intrusion into aquifers and agricultural land. Satellite altimeters measure absolute sea level and tide gauges measure sea level relative to the land; ENSO causes large fluctuations, with lower levels during El Niño and higher levels during La Niña in the western tropical Pacific.',
+  'Sea Surface Temperature': 'Sea-surface temperature (SST) describes thermal conditions at the ocean surface and is an important indicator of climate change, ENSO variability and stress on marine ecosystems.',
+  'Ocean Biogeochemistry': 'Ocean biochemistry connects physical climate variability with marine ecosystems. Ocean pH reflects acidification from the uptake of atmospheric CO₂; chlorophyll-a is a proxy for phytoplankton abundance and phytoplankton size describes food-web structure; subsurface oxygen indicates habitat quality and the risk of hypoxia. These variables also respond to ENSO-driven changes in circulation, mixing and upwelling.',
+};
