@@ -30,6 +30,8 @@ parts:
               - file: notebooks/historical/National/biochemistry/b_chlorophyll
               - file: notebooks/historical/National/biochemistry/c_phytoplankton
               - file: notebooks/historical/National/biochemistry/d_dissolved_o2
+              - file: notebooks/historical/National/biochemistry/e_aragonite
+              - file: notebooks/historical/National/biochemistry/f_salinity
           - file: notebooks/historical/National/sea_level/sea_level
             sections:
               - file: notebooks/historical/National/sea_level/00_sea_level_setup
@@ -99,6 +101,8 @@ parts:
               - file: notebooks/historical/Regional/biochemistry/c_phytoplankton
               - file: notebooks/historical/Regional/biochemistry/c2_phytoplankton
               - file: notebooks/historical/Regional/biochemistry/d_dissolved_o2
+              - file: notebooks/historical/Regional/biochemistry/e_aragonite
+              - file: notebooks/historical/Regional/biochemistry/f_salinity
           - file: notebooks/historical/Regional/sea_level/sea_level
             sections:
               - file: notebooks/historical/Regional/sea_level/regional_indicators

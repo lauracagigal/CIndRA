@@ -41,16 +41,9 @@ REGIONAL_TAG = "pacific"
 CACHE_DIR = prj.PROJECTIONS_DATA_DIR / "regional"
 
 # Ocean regions (lon_min, lon_max in 0–360 °E, lat_min, lat_max), approximated from the
-# phytoplankton-size reference figure.
-REGION_BOXES = {
-    "North Pacific Subtropical Gyre": (125, 245, 10, 30),
-    "Equatorial Upwelling": (165, 245, -5, 5),
-    "Western Equatorial Pacific": (125, 165, -15, 5),
-    "South Pacific Subtropical Gyre": (190, 245, -35, -15),
-}
-BOX_COLOR = "crimson"
-# Ocean regions whose name goes at the right end of the box in the gridded maps.
-BOX_LABEL_RIGHT = ("Equatorial Upwelling",)
+# phytoplankton-size reference figure. Defined once in ``ocean_regions.py`` and shared with the
+# historical regional notebooks.
+from ocean_regions import BOX_COLOR, BOX_LABEL_RIGHT, REGION_BOXES
 
 # Mean over the union of every Pacific EEZ.
 ALL_EEZ = "All Pacific EEZs"

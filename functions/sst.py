@@ -14,6 +14,11 @@ import numpy as np
 import pandas as pd
 import xarray as xr
 
+try:  # functions/ on sys.path, or the repository root (``functions.sst``)
+    from ocean_regions import draw_region_boxes
+except ImportError:
+    from functions.ocean_regions import draw_region_boxes
+
 
 @dataclass(frozen=True)
 class SSTRegion:
@@ -295,8 +300,8 @@ def compute_djf_period_anomalies(
     return anomalies
 
 
-def _setup_pacific_sst_map(ax, pacific, title=None):
-    """Apply the regional Pacific extent, land, grid and EEZ outlines."""
+def _setup_pacific_sst_map(ax, pacific, title=None, region_boxes=True, box_label_size=9):
+    """Apply the regional Pacific extent, land, grid, EEZ outlines and the four ocean-region boxes."""
     projection = ccrs.PlateCarree()
     ax.set_extent(pacific.extent, crs=projection)
     ax.add_feature(cfeature.LAND, facecolor="0.88", edgecolor="0.35", linewidth=0.4, zorder=3)
@@ -304,6 +309,8 @@ def _setup_pacific_sst_map(ax, pacific, title=None):
     pacific.eez.boundary.plot(
         ax=ax, transform=projection, color="0.25", linewidth=0.65, zorder=5
     )
+    if region_boxes:
+        draw_region_boxes(ax, label_size=box_label_size)
     gl = ax.gridlines(draw_labels=True, linewidth=0.35, color="gray", alpha=0.55)
     gl.top_labels = gl.right_labels = False
     if title is not None:
@@ -319,8 +326,9 @@ def plot_pacific_sst_field(
     vmax=None,
     label="SST (°C)",
     filename=None,
+    region_boxes=True,
 ):
-    """Plot one regional SST field with all Pacific EEZ boundaries."""
+    """Plot one regional SST field with all Pacific EEZ boundaries and the four ocean regions."""
     projection = ccrs.PlateCarree(central_longitude=180)
     fig, ax = plt.subplots(figsize=(14, 7.5), subplot_kw={"projection": projection})
     im = ax.pcolormesh(
@@ -334,7 +342,7 @@ def plot_pacific_sst_field(
         vmax=vmax,
         zorder=1,
     )
-    _setup_pacific_sst_map(ax, pacific, title)
+    _setup_pacific_sst_map(ax, pacific, title, region_boxes=region_boxes)
     cbar = fig.colorbar(im, ax=ax, orientation="horizontal", pad=0.08, shrink=0.78, aspect=40)
     cbar.set_label(label)
     if filename:
@@ -354,6 +362,7 @@ def plot_pacific_sst_panels(
     ncols=2,
     contour_levels=(-0.3, -0.1, 0.0, 0.1, 0.3),
     filename=None,
+    region_boxes=True,
 ):
     """Plot regional SST fields as panels with one shared colour bar."""
     values = array[dim].values
@@ -392,7 +401,7 @@ def plot_pacific_sst_panels(
                 zorder=2,
             )
             ax.clabel(contours, inline=True, fontsize=7, fmt="%g")
-        _setup_pacific_sst_map(ax, pacific, value)
+        _setup_pacific_sst_map(ax, pacific, value, region_boxes=region_boxes, box_label_size=7)
     for ax in axes.flat[len(values) :]:
         ax.remove()
 

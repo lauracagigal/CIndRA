@@ -400,8 +400,8 @@ def build(filename, cfg):
         md("## 3. Linear trend"),
         code("""
         annual = field.resample(time='YS').mean()
-        trend, _, _, _, _ = process_trend_with_nan(annual)
-        trend = xr.DataArray(trend * 10, coords={'latitude': annual.latitude, 'longitude': annual.longitude},
+        _, _, rate, _, _ = process_trend_with_nan(annual)  # rate per year
+        trend = xr.DataArray(rate * 10, coords={'latitude': annual.latitude, 'longitude': annual.longitude},
                              dims=('latitude', 'longitude'))
         fig_trend = map_field(trend, f'{label} linear trend ({trend_period[0]}–{trend_period[1]})',
                               'RdBu_r', f'{units} per decade', symmetric=True)

@@ -36,15 +36,25 @@ The annual regional series are interactive: move over the figure to inspect valu
   <p>Assess surface dissolved oxygen means, changes, seasonality and EEZ differences.</p>
 </a>
 
+<a href="e_aragonite.html" class="dashboard-card ocean regional">
+  <h3>Aragonite saturation state</h3>
+  <p>Map the observation-based reconstruction of surface Ωar (1985–2024), its decline, uncertainty and ocean-region trends.</p>
+</a>
+
+<a href="f_salinity.html" class="dashboard-card ocean regional">
+  <h3>Sea surface salinity</h3>
+  <p>Analyse GLORYS12 surface salinity, its ENSO modulation and trends, including the Argo period from 2005.</p>
+</a>
+
 </div>
 
 ## Regional input data
 
-Pacific-wide NetCDF files are read from `data/regional/biochemistry/`. The MD50 notebook uses the NOAA PIFSC product; pH, chlorophyll-a, phytoplankton biomass and dissolved oxygen share the Copernicus Marine cache. National subsets are never used as regional results. If a download fails, execution stops with a clear error instead of falling back to Palau data.
+Pacific-wide NetCDF files are read from `data/regional/biochemistry/`. The MD50 notebook uses the NOAA PIFSC product; pH, chlorophyll-a, phytoplankton biomass and dissolved oxygen share the Copernicus Marine cache. Aragonite uses the Copernicus Marine observation-based surface carbonate reconstruction (`copernicus_carbon_pacific_surface_monthly.nc`) and salinity the GLORYS12V1 physical reanalysis regridded to 0.25° (`glorys12_salinity_pacific_surface_monthly_0p25deg.nc`); both notebooks describe their data limitations at the top. National subsets are never used as regional results. If a download fails, execution stops with a clear error instead of falling back to Palau data.
 
 The Copernicus workflows share `copernicus_bgc_pacific_surface_monthly.nc`; the MD50 workflow uses `MD50_pacific_monthly.nc`. Before the first Copernicus download, configure credentials once with `copernicusmarine login`. Credentials are not stored in the notebooks.
 
-The five regional notebooks share a common template. After changing that template, regenerate them from the repository root with:
+The pH, chlorophyll-a, phytoplankton and oxygen notebooks share a common template (the aragonite and salinity notebooks were derived from it and have their own download and limitation sections). After changing that template, regenerate them from the repository root with:
 
 ```bash
 python functions/build_regional_biochemistry_notebooks.py

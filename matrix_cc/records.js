@@ -72,6 +72,18 @@ window.CINDRA_RECORDS = {
       citation: 'E.U. Copernicus Marine Service Information (CMEMS). Global Ocean Gridded L4 Sea Surface Heights And Derived Variables Reprocessed. doi:10.48670/moi-00148',
       copy: ['../data/sea_level/cmems_L4_SSH_0.125deg_1993_2025.nc', '../data/regional/sea_level/cmems_L4_SLA_monthly_0.25deg_pacific_1993_2025.nc'],
     },
+    cmems_carbon: {
+      dataset: 'Global ocean surface carbon (CMEMS-LSCE observation-based reconstruction of the carbonate system)', provider: 'Copernicus Marine Service (CMEMS); LSCE',
+      version: 'MULTIOBS_GLO_BGC_CARBON_SURFACE_MYNRT_015_008 (cmems_obs-mob_glo_bgc-car_my_irr-i, monthly, 0.25°)', url: 'https://doi.org/10.48670/moi-00047',
+      citation: 'Chau, T.T.T., Gehlen, M., Metzl, N., Chevallier, F. (2024). CMEMS-LSCE: a global, 0.25°, monthly reconstruction of the surface ocean carbonate system. Earth System Science Data, 16, 121–160.',
+      copy: ['../data/regional/biochemistry/copernicus_carbon_pacific_surface_monthly.nc'],
+    },
+    glorys12: {
+      dataset: 'Global ocean physics reanalysis GLORYS12V1 (sea surface salinity, top level)', provider: 'Copernicus Marine Service (CMEMS); Mercator Ocean International',
+      version: 'GLOBAL_MULTIYEAR_PHY_001_030 (cmems_mod_glo_phy_my_0.083deg_P1M-m), averaged 3 × 3 to 0.25°', url: 'https://doi.org/10.48670/moi-00021',
+      citation: 'Lellouche, J.-M., et al. (2021). The Copernicus Global 1/12° Oceanic and Sea Ice GLORYS12 Reanalysis. Frontiers in Earth Science, 9, 698876.',
+      copy: ['../data/regional/biochemistry/glorys12_salinity_pacific_surface_monthly_0p25deg.nc'],
+    },
     li2024_tc: {
       dataset: 'Projected poleward migration of western North Pacific tropical-cyclone genesis latitude (CMIP6-HighResMIP, observation-constrained detection)',
       provider: 'Li & Zhou (2024), npj Climate and Atmospheric Science',
@@ -402,6 +414,87 @@ window.CINDRA_RECORDS = {
   };
 
   // Issue log --------------------------------------------------------------------------------------------
+  // Regional historical aragonite and salinity (notebooks/historical/Regional/biochemistry/e_aragonite, f_salinity).
+  const bioRegionalMethods = 'Monthly surface fields over the Pacific window (125°E–115°W, 35°S–35°N): long-term mean, per-cell OLS trend of '
+    + 'annual means (per decade), seasonal climatology and anomalies, ENSO-phase composites (ONI ±0.5 °C for ≥ 5 consecutive months) relative to '
+    + 'the full-period mean, and cos(latitude)-weighted annual series over the whole window, the four ocean regions of the regional projections '
+    + '(North Pacific Subtropical Gyre, Equatorial Upwelling, Western Equatorial Pacific, South Pacific Subtropical Gyre; complete years only) '
+    + 'and each EEZ (grid-cell centres inside the polygon).';
+  R.indicators['R6.6'] = {
+    methodId: 'CIndRA-M-BGC-ARAG-R',
+    methods: bioRegionalMethods + ' The mean of the per-value reconstruction uncertainty (1σ) is mapped and compared with the trend in each ocean region.',
+    limitations: [
+      'Ωar is not measured: it is calculated from carbonate-system variables reconstructed by neural networks trained on SOCAT surface CO₂ and GLODAP data.',
+      'Ship-based CO₂ observations are sparse in the Western Equatorial Pacific, Melanesia and the South Pacific Subtropical Gyre; values there are mostly inferred (see the uncertainty map).',
+      'Fewer observations before the 2000s: the start of the 1985–2024 series, and therefore the trends, are less constrained than recent years.',
+      'Statistical reconstructions smooth interannual and ENSO variability; the long-term decline is the most robust signal.',
+      'Open ocean at 0.25°: reefs, lagoons and coastal waters, where Ωar can differ strongly, are not resolved; reef thresholds (Ωar ≈ 3–3.5) are only indicative.',
+      'Not directly comparable with the Earth-system-model projections (Jiang et al., 2023): compare rates of change, not absolute values.',
+      'OLS trends ignore autocorrelation and are descriptive.',
+    ],
+    sources: ['cmems_carbon', 'oni'],
+    parameters: { 'Period': '1985–2024', 'Reference (mean)': '1991–2020', 'Significance level': 'p < 0.05' },
+    units: 'Ωar (dimensionless)', spatial: 'Pacific window, four ocean regions and Pacific EEZs.',
+    qc: 'Non-finite values masked; ocean-region series use complete years only.',
+  };
+  R.indicators['R6.7'] = {
+    methodId: 'CIndRA-M-BGC-SSS-R',
+    methods: bioRegionalMethods + ' GLORYS12V1 surface salinity (top level, 0.49 m) is averaged over 3 × 3 cells from 1/12° to 0.25°. '
+      + 'Ocean-region trends are also given for 2005 onwards (Argo period).',
+    limitations: [
+      'Reanalysis, not observations: before Argo (about 2004–2005) salinity in the tropical Pacific is weakly constrained and depends mostly on the model and its rainfall forcing.',
+      'The change in the observing system can create or hide trends: compare the full-period and 2005 onwards trends before interpreting a trend as a change.',
+      'Salinity follows rainfall, which varies with ENSO and the Interdecadal Pacific Oscillation; ~30-year trends can largely reflect these cycles.',
+      'Surface level only; regridded to 0.25°, so coastal waters, lagoons and river plumes are not resolved (river runoff is climatological).',
+      'Not directly comparable with the Earth-system-model projections (Jiang et al., 2023): compare rates of change, not absolute values.',
+      'OLS trends ignore autocorrelation and are descriptive.',
+    ],
+    sources: ['glorys12', 'oni'],
+    parameters: { 'Period': '1993–2025', 'Argo-period trends': '2005–2025', 'Reference (mean)': '1993–2020', 'Significance level': 'p < 0.05' },
+    units: 'PSU', spatial: 'Pacific window, four ocean regions and Pacific EEZs.',
+    qc: 'Non-finite values masked; ocean-region series use complete years only.',
+  };
+
+  // National historical aragonite and salinity (notebooks/historical/National/biochemistry/e_aragonite, f_salinity).
+  const bioNationalMethods = 'Monthly surface fields from the Pacific files of the regional notebooks, cut to the EEZ of the site (grid-cell centres '
+    + 'inside the polygon): long-term mean, per-cell OLS trend of annual means (per decade, non-significant cells dotted), cos(latitude)-weighted '
+    + 'EEZ annual series and trend (complete years only), monthly seasonal cycle, and ENSO-phase composites (monthly ONI ±0.5 °C) relative to the '
+    + 'full-period mean.';
+  R.indicators['N6.5'] = {
+    methodId: 'CIndRA-M-BGC-ARAG-N',
+    methods: bioNationalMethods + ' The EEZ mean of the reconstruction uncertainty (1σ) is compared with the total change.',
+    limitations: [
+      'Ωar is not measured: it is calculated from carbonate-system variables reconstructed by neural networks trained on SOCAT surface CO₂ and GLODAP data.',
+      'Few or no CO₂ observations exist in most national EEZs; values are mostly inferred from temperature, salinity, chlorophyll and atmospheric CO₂ (see the uncertainty map).',
+      'Fewer observations before the 2000s: the start of the 1985–2024 series, and therefore the trend, is less constrained.',
+      'Statistical reconstructions smooth interannual and ENSO variability; the long-term decline is the most robust signal.',
+      'Open ocean at 0.25° (about 28 km): reefs, lagoons and coastal waters, where Ωar can differ strongly, are not resolved; reef thresholds (Ωar ≈ 3–3.5) are only indicative.',
+      'Not directly comparable with the Earth-system-model projections (Jiang et al., 2023): compare rates of change, not absolute values.',
+      'OLS trends ignore autocorrelation and are descriptive.',
+    ],
+    sources: ['cmems_carbon', 'oni'],
+    parameters: { 'Period': '1985–2024', 'Reference (mean)': '1991–2020', 'ENSO thresholds': 'ONI ±0.5 °C', 'Significance level': 'p < 0.05' },
+    units: 'Ωar (dimensionless)', spatial: 'EEZ of the selected site (maps show the surrounding rectangle).',
+    qc: 'Non-finite values masked; EEZ series use complete years only.',
+  };
+  R.indicators['N6.6'] = {
+    methodId: 'CIndRA-M-BGC-SSS-N',
+    methods: bioNationalMethods + ' GLORYS12V1 surface salinity (top level, 0.49 m) averaged over 3 × 3 cells from 1/12° to 0.25°. '
+      + 'The EEZ trend is also given for 2005 onwards (Argo period).',
+    limitations: [
+      'Reanalysis, not observations: before Argo (about 2004–2005) salinity in the tropical Pacific is weakly constrained and depends mostly on the model and its rainfall forcing.',
+      'The change in the observing system can create or hide trends: compare the full-period and 2005 onwards trends before interpreting a trend as a change.',
+      'Salinity follows rainfall, which varies with ENSO and the Interdecadal Pacific Oscillation; ~30-year trends can largely reflect these cycles.',
+      'Surface level only; regridded to 0.25°, so coastal waters, lagoons and river plumes are not resolved (river runoff is climatological).',
+      'Not directly comparable with the Earth-system-model projections (Jiang et al., 2023): compare rates of change, not absolute values.',
+      'OLS trends ignore autocorrelation and are descriptive.',
+    ],
+    sources: ['glorys12', 'oni'],
+    parameters: { 'Period': '1993–2025', 'Argo-period trend': '2005–2025', 'Reference (mean)': '1993–2020', 'ENSO thresholds': 'ONI ±0.5 °C', 'Significance level': 'p < 0.05' },
+    units: 'PSU', spatial: 'EEZ of the selected site (maps show the surrounding rectangle).',
+    qc: 'Non-finite values masked; EEZ series use complete years only.',
+  };
+
   R.issues['ISS-001'] = {
     title: 'Koror TMAX drop from 2020',
     status: 'open',
@@ -486,9 +579,10 @@ window.CINDRA_RECORDS = {
     source: 'NOAA PIFSC OceanWatch experimental MD50 product (satellite ocean colour)', period: '1998–present' };
   S['N6.4'] = { desc: 'Dissolved oxygen concentration near the site: mean, trend and time series.',
     source: bgc, period: '1993–present' };
-  S['N6.5'] = { desc: 'Aragonite saturation state of surface seawater (calcification conditions for corals); projections only.',
-    source: '—', period: '—', ...jiang };
-  S['N6.6'] = { desc: 'Sea surface salinity near the site; projections only.', source: '—', period: '—', ...jiang };
+  S['N6.5'] = { desc: 'Aragonite saturation state (Ωar) of surface seawater over the EEZ (calcification conditions for corals): mean, trend, uncertainty, seasonal cycle and ENSO composites.',
+    source: 'Copernicus Marine CMEMS-LSCE carbonate-system reconstruction (0.25°)', period: '1985–2024', ...jiang };
+  S['N6.6'] = { desc: 'Sea surface salinity over the EEZ: mean, trend (full period and Argo period), seasonal cycle and ENSO composites.',
+    source: 'Copernicus Marine GLORYS12V1 reanalysis (0.25°)', period: '1993–2025', ...jiang };
 
   // Regional ──────────────────────────────────────────────────────────────────────────────────────────────
   S['R1.1'] = { desc: 'Mean air temperature and its trend over the Pacific basin: station trends, ERA5 maps and the EEZ-mean anomaly series.',
@@ -525,8 +619,10 @@ window.CINDRA_RECORDS = {
     source: 'NOAA PIFSC OceanWatch experimental MD50 product (satellite ocean colour)', period: '1998–present' };
   S['R6.4'] = { desc: 'Phytoplankton biomass (carbon) over the Pacific: mean, trend, seasonal cycle and ENSO anomalies.', source: bgc, period: '1993–present' };
   S['R6.5'] = { desc: 'Dissolved oxygen over the Pacific: mean, trend, seasonal cycle and ENSO anomalies.', source: bgc, period: '1993–present' };
-  S['R6.6'] = { desc: 'Aragonite saturation state of surface seawater over the Pacific; projections only.', source: '—', period: '—', ...jiang };
-  S['R6.7'] = { desc: 'Sea surface salinity over the Pacific; projections only.', source: '—', period: '—', ...jiang };
+  S['R6.6'] = { desc: 'Aragonite saturation state (Ωar) of surface seawater over the Pacific: mean, trend, uncertainty, seasonal cycle and ENSO anomalies.',
+    source: 'Copernicus Marine observation-based surface carbonate reconstruction (CMEMS-LSCE, MULTIOBS_GLO_BGC_CARBON_SURFACE_MYNRT_015_008, 0.25°)', period: '1985–2024', ...jiang };
+  S['R6.7'] = { desc: 'Sea surface salinity over the Pacific: mean, trend (full period and Argo period), seasonal cycle and ENSO anomalies.',
+    source: 'Copernicus Marine GLORYS12V1 ocean reanalysis (GLOBAL_MULTIYEAR_PHY_001_030), regridded to 0.25°', period: '1993–present', ...jiang };
 
   // Implications (`impacts`): what changes in the indicator mean for people, ecosystems and economic sectors
   // (fisheries, tourism, health and livelihoods, shipping, infrastructure and damages). Shown under the description.

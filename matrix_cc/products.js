@@ -19,6 +19,15 @@
 // Every product and table opens a "Product record" (CMPLV source of record): its written content is in records.js
 // and its automatic part (run dates, file inventory, code version) in inventory.js (build_inventory_js.py).
 
+// Ocean regions of the regional projections (functions/ocean_regions.py), also used in the historical
+// regional biochemistry and SST notebooks: [name, file-name tag].
+const OCEAN_REGIONS = [
+  ['North Pacific Subtropical Gyre', 'north_pacific_subtropical_gyre'],
+  ['Equatorial Upwelling', 'equatorial_upwelling'],
+  ['Western Equatorial Pacific', 'western_equatorial_pacific'],
+  ['South Pacific Subtropical Gyre', 'south_pacific_subtropical_gyre'],
+];
+
 window.CINDRA = {
   book: 'https://lauracagigal.github.io/CIndRA/',
   roots: {
@@ -358,8 +367,25 @@ window.CINDRA = {
         bioNational('N6.2', 'Chlorophyll concentration', 'b_chlorophyll', 'F15_chlorophyll', 'chlorophyll-a'),
         bioNational('N6.3', 'Estimated phytoplankton size', 'c_phytoplankton', 'F16_phytoplankton', 'phytoplankton size'),
         bioNational('N6.4', 'Subsurface oxygen (O₂)', 'd_dissolved_o2', 'F17_O2', 'dissolved oxygen'),
-        { code: 'N6.5', name: 'Aragonite saturation state', notebook: 'notebooks/projections/National/biochemistry/b_aragonite', products: [] },
-        { code: 'N6.6', name: 'Sea surface salinity', notebook: 'notebooks/projections/National/biochemistry/c_salinity', products: [] },
+        (() => {
+          const n = bioNational('N6.5', 'Aragonite saturation state', 'e_aragonite', 'F21_aragonite', 'aragonite saturation state (Ωar)');
+          n.products.find(p => p.title === 'ENSO composites').caption = 'Anomaly of aragonite saturation state under La Niña, Neutral and El Niño conditions relative to the 1985–2024 mean.';
+          n.products.splice(2, 0, { kind: 'map', mx: false, title: 'Reconstruction uncertainty', path: '{FIG}/{natfig}F21_aragonite_uncertainty_map.png',
+            sites: ['palau', 'marshall', 'samoa', 'guam'],
+            caption: 'Mean uncertainty (1σ) of the reconstructed aragonite saturation state; few CO₂ observations exist in national EEZs, so values are mostly inferred.' });
+          n.products.splice(4, 0, { kind: 'plot', mx: false, title: 'Seasonal cycle', path: '{FIG}/{natfig}F21_aragonite_seasonal_cycle.png',
+            sites: ['palau', 'marshall', 'samoa', 'guam'], caption: 'Mean monthly aragonite saturation state averaged over the EEZ.' });
+          return n;
+        })(),
+        (() => {
+          const n = bioNational('N6.6', 'Sea surface salinity', 'f_salinity', 'F22_salinity', 'sea surface salinity');
+          n.products.find(p => p.title === 'ENSO composites').caption = 'Anomaly of sea surface salinity under La Niña, Neutral and El Niño conditions relative to the 1993–2025 mean.';
+          n.products.splice(3, 0, { kind: 'plot', mx: false, title: 'Seasonal cycle', path: '{FIG}/{natfig}F22_salinity_seasonal_cycle.png',
+            sites: ['palau', 'marshall', 'samoa', 'guam'], caption: 'Mean monthly sea surface salinity averaged over the EEZ.' });
+          n.tables.push({ title: 'Trends: full period vs Argo period (2005 onwards)', path: '{FIG}/{natfig}F22_salinity_trend_periods.csv',
+            sites: ['palau', 'marshall', 'samoa', 'guam'] });
+          return n;
+        })(),
       ],
     },
   ],
@@ -585,10 +611,16 @@ window.CINDRA = {
               caption: 'Linear SST trend over the Pacific with EEZ boundaries.' },
             { kind: 'map', mx: false, title: 'DJF 5-year anomalies', path: '{FIG}/F20_SST_DJF_5year_anomalies.png',
               caption: 'Boreal-winter (DJF) SST anomalies by five-year period.' },
+            ...OCEAN_REGIONS.map(([region, slug]) => ({ kind: 'interactive', title: `SST time series – ${region}`,
+              path: `{FIG}/SST_regional_timeseries_${slug}.html`,
+              caption: `Area-weighted annual SST (ocean cells) and linear trend in the ${region} box.` })),
+            { kind: 'interactive', title: 'SST time series – ocean regions compared', path: '{FIG}/SST_regional_timeseries_ocean_regions.html',
+              caption: 'Annual SST and linear trends of the four ocean regions on the same axes; click a region in the legend to show or hide it.' },
           ],
           tables: [
             { title: 'Summary table', path: '{TAB}/regional_pacific/SST_regional_summary_table_pacific.csv' },
             { title: 'EEZ summary', path: '{TAB}/regional_pacific/SST_regional_EEZ_summary_pacific.csv' },
+            { title: 'Ocean-region trends', path: '{TAB}/regional_pacific/SST_regional_ocean_regions_trend_pacific.csv' },
           ],
         },
         {
@@ -627,8 +659,17 @@ window.CINDRA = {
         bioRegional('R6.3', 'Phytoplankton size (MD50)', 'c_phytoplankton', 'MD50', 'median phytoplankton size (MD50)'),
         bioRegional('R6.4', 'Phytoplankton biomass', 'c2_phytoplankton', 'phyc', 'phytoplankton biomass'),
         bioRegional('R6.5', 'Dissolved oxygen (O₂)', 'd_dissolved_o2', 'o2', 'dissolved oxygen'),
-        { code: 'R6.6', name: 'Aragonite saturation state', notebook: 'notebooks/projections/Regional/biochemistry/b_aragonite', products: [] },
-        { code: 'R6.7', name: 'Sea surface salinity', notebook: 'notebooks/projections/Regional/biochemistry/c_salinity', products: [] },
+        (() => {
+          const r = bioRegional('R6.6', 'Aragonite saturation state', 'e_aragonite', 'omega_ar', 'aragonite saturation state');
+          r.products.splice(2, 0, { kind: 'map', mx: false, title: 'Reconstruction uncertainty', path: '{FIG}/regional_omega_ar_uncertainty.png',
+            caption: 'Mean uncertainty (1σ) of the reconstructed aragonite saturation state; largest where CO₂ observations are sparse.' });
+          return r;
+        })(),
+        (() => {
+          const r = bioRegional('R6.7', 'Sea surface salinity', 'f_salinity', 'so', 'sea surface salinity');
+          r.tables.push({ title: 'Ocean-region trends, full period vs Argo period (2005–)', path: '{TAB}/regional_pacific/regional_so_ocean_regions_trend_argo_pacific.csv' });
+          return r;
+        })(),
       ],
     },
   ],
@@ -702,12 +743,18 @@ function bioRegional(code, name, nb, v, label) {
         caption: `Seasonal anomalies of ${label} relative to the annual mean.` },
       { kind: 'interactive', title: 'Regional time series', path: `{FIG}/regional_${v}_timeseries.html`,
         caption: `Area-weighted regional ${label} time series.` },
+      ...OCEAN_REGIONS.map(([region, slug]) => ({ kind: 'interactive', title: `Time series – ${region}`,
+        path: `{FIG}/regional_${v}_timeseries_${slug}.html`,
+        caption: `Area-weighted annual ${label} and linear trend in the ${region} box.` })),
+      { kind: 'interactive', title: 'Time series – ocean regions compared', path: `{FIG}/regional_${v}_timeseries_ocean_regions.html`,
+        caption: `Annual ${label} and linear trends of the four ocean regions on the same axes; click a region in the legend to show or hide it.` },
       { kind: 'map', mx: false, title: 'ENSO anomalies', path: `{FIG}/regional_${v}_enso_anomalies.png`, enso: true,
         caption: `${label[0].toUpperCase() + label.slice(1)} anomalies under La Niña, Neutral and El Niño conditions.` },
     ],
     tables: [
       { title: 'Summary table', path: `{TAB}/regional_pacific/regional_${v}_summary_table_pacific.csv` },
       { title: 'EEZ summary', path: `{TAB}/regional_pacific/regional_${v}_EEZ_summary_pacific.csv` },
+      { title: 'Ocean-region trends', path: `{TAB}/regional_pacific/regional_${v}_ocean_regions_trend_pacific.csv` },
     ],
   };
 }
